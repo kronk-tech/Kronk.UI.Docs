@@ -1,120 +1,2944 @@
 <!doctype html>
-<html lang="en" data-base="./">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Overview · Kronk UI</title>
-<script>try{const t=localStorage.getItem("ui-theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="stylesheet" href="./dist/latest/ui.css">
-<link rel="stylesheet" href="./site.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Visual, interactive reference for all Kronk UI components and composites.">
+  <title>Kronk UI · Component gallery</title>
+  <link rel="stylesheet" href="./dist/latest/ui.css">
+  <script src="./dist/latest/ui.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+      color: var(--ui-color-text, #20242b);
+      background: var(--ui-color-bg, #f5f6f8);
+      scroll-behavior: smooth;
+    }
 
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .page { width: min(1440px, 100%); margin: 0 auto; padding: 2rem clamp(1rem, 3vw, 3rem) 5rem; }
+    .hero { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; margin-bottom: 2rem; }
+    .hero h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; }
+    .hero p { max-width: 46rem; margin: 0.75rem 0 0; color: var(--ui-color-text-muted, #64748b); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .hero-meta span, .eyebrow { color: var(--ui-color-text-muted, #64748b); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .layout { display: grid; grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr); align-items: start; gap: 1.5rem; }
+    .sidebar { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; padding: 1rem; border: 1px solid var(--ui-color-border, #d7dce2); border-radius: 0.75rem; background: var(--ui-color-surface, white); }
+    .sidebar label { display: block; margin-bottom: 0.5rem; font-size: 0.875rem; font-weight: 650; }
+    .sidebar input { width: 100%; min-height: 2.5rem; padding: 0.5rem 0.65rem; border: 1px solid var(--ui-color-border, #d7dce2); border-radius: 0.4rem; background: var(--ui-color-surface, white); color: inherit; }
+    .sidebar h2 { margin: 1.25rem 0 0.4rem; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .sidebar ul { display: grid; gap: 0.15rem; margin: 0; padding: 0; list-style: none; }
+    .sidebar a { display: block; padding: 0.2rem 0.35rem; border-radius: 0.25rem; color: inherit; font-size: 0.875rem; text-decoration: none; }
+    .sidebar a:hover, .sidebar a:focus-visible { background: var(--ui-color-bg, #f5f6f8); color: var(--ui-color-primary, #0d9488); }
+    .content { min-width: 0; }
+    .element-card { margin-bottom: 1.25rem; padding: clamp(1rem, 2vw, 1.5rem); border: 1px solid var(--ui-color-border, #d7dce2); border-radius: 0.75rem; background: var(--ui-color-surface, white); scroll-margin-top: 1rem; }
+    .element-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+    .element-heading h2 { margin: 0.15rem 0 0; font-size: 1.35rem; }
+    .element-heading h2 code { color: var(--ui-color-primary, #0d9488); }
+    .permalink { color: var(--ui-color-text-muted, #64748b); text-decoration: none; }
+    .description { margin: 0.75rem 0 1.25rem; }
+    .element-card h3 { margin: 1.1rem 0 0.4rem; font-size: 0.85rem; }
+    .element-card li code { color: var(--ui-color-primary, #0d9488); }
+    .examples { display: grid; gap: 0.75rem; }
+    .example { min-width: 0; overflow: hidden; border: 1px solid var(--ui-color-border, #d7dce2); border-radius: 0.5rem; }
+    .preview { min-height: 4.5rem; padding: 1rem; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.75rem; overflow: auto; background: var(--ui-color-bg, #f5f6f8); }
+    .preview > * { max-width: 100%; }
+    .preview > ui-shell, .preview > ui-container, .preview > ui-grid, .preview > ui-stack { width: 100%; }
+    details { border-top: 1px solid var(--ui-color-border, #d7dce2); }
+    summary { padding: 0.55rem 0.75rem; cursor: pointer; color: var(--ui-color-text-muted, #64748b); font-size: 0.8rem; }
+    pre { max-height: 22rem; overflow: auto; margin: 0; padding: 0.75rem; background: var(--ui-color-surface, white); font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .empty { display: none; padding: 2rem; text-align: center; color: var(--ui-color-text-muted, #64748b); }
+    @media (max-width: 760px) {
+      .hero { flex-direction: column; }
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; max-height: none; }
+      .sidebar ul { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
+  </style>
 </head>
 <body>
-<ui-shell>
-<ui-topbar><button class="ui-button" data-open-search type="button">Search <kbd class="ui-kbd">/</kbd></button><ui-theme-toggle></ui-theme-toggle></ui-topbar>
-<ui-sidebar aria-label="Documentation">
-<ui-sidebar-header>
-  <strong style="text-align: center;">Kronk UI</strong> <small style="text-align: center;font-size: var(--ui-text-xs);font-style: italic;">v2.0.0-beta.2</small>
-</ui-sidebar-header>
-<ui-sidebar-body>  
-<ui-nav-item href="./" aria-current="page">Overview</ui-nav-item>
-  <ui-nav-item href="./guides/getting-started/">Getting started</ui-nav-item>
-  <ui-nav-section>Guides</ui-nav-section>
-  <ui-nav-item href="./guides/browser-support/">Browser support</ui-nav-item>
-  <ui-nav-item href="./guides/faq/">FAQ</ui-nav-item>
-  <ui-nav-item href="./guides/forms/">Forms</ui-nav-item>
-  <ui-nav-item href="./guides/fouc/">Avoiding a flash of unstyled elements</ui-nav-item>
-  <ui-nav-item href="./guides/light-dom-slots/">Light-DOM slot contract</ui-nav-item>
-  <ui-nav-item href="./guides/migration-v1/">Migrating from v1</ui-nav-item>
-  <ui-nav-item href="./guides/ssr-adoption/">Server-rendered markup</ui-nav-item>
-  <ui-nav-item href="./guides/theming/">Theming</ui-nav-item>
-  <ui-nav-section>Services</ui-nav-section>
-  <ui-nav-item href="./services/keys/">UI.keys</ui-nav-item>
-  <ui-nav-item href="./services/i18n/">UI.i18n</ui-nav-item>
-  <ui-nav-item href="./services/theme/">UI.theme</ui-nav-item>
-  <ui-nav-item href="./services/dialog/">UI.dialog</ui-nav-item>
-  <ui-nav-item href="./services/toast/">UI.toast</ui-nav-item>
-  <ui-nav-item href="./services/form/">UI.form</ui-nav-item>
-  <ui-nav-item href="./services/create/">UI.create</ui-nav-item>
-  <ui-nav-item href="./services/commands/">UI.commands</ui-nav-item>
-  <ui-nav-section>Reference</ui-nav-section>
-  <ui-nav-item href="./tokens/">Tokens</ui-nav-item><ui-nav-item href="./events/">Events</ui-nav-item><ui-nav-item href="./API/">API.md</ui-nav-item>
-  <ui-nav-section>Display</ui-nav-section>
-  <ui-nav-item href="./components/ui-avatar/">ui-avatar</ui-nav-item>
-  <ui-nav-item href="./components/ui-badge/">ui-badge</ui-nav-item>
-  <ui-nav-item href="./components/ui-card/">ui-card</ui-nav-item>
-  <ui-nav-item href="./components/ui-card-body/">ui-card-body</ui-nav-item>
-  <ui-nav-item href="./components/ui-card-footer/">ui-card-footer</ui-nav-item>
-  <ui-nav-item href="./components/ui-card-header/">ui-card-header</ui-nav-item>
-  <ui-nav-item href="./components/ui-details/">ui-details</ui-nav-item>
-  <ui-nav-item href="./components/ui-header/">ui-header</ui-nav-item>
-  <ui-nav-item href="./components/ui-icon/">ui-icon</ui-nav-item>
-  <ui-nav-item href="./components/ui-kbd/">ui-kbd</ui-nav-item>
-  <ui-nav-item href="./components/ui-table/">ui-table</ui-nav-item>
-  <ui-nav-item href="./components/ui-table-wrapper/">ui-table-wrapper</ui-nav-item>
-  <ui-nav-item href="./components/ui-theme-toggle/">ui-theme-toggle</ui-nav-item>
-  <ui-nav-section>Feedback</ui-nav-section>
-  <ui-nav-item href="./components/ui-alert/">ui-alert</ui-nav-item>
-  <ui-nav-item href="./components/ui-empty-state/">ui-empty-state</ui-nav-item>
-  <ui-nav-item href="./components/ui-progress/">ui-progress</ui-nav-item>
-  <ui-nav-item href="./components/ui-skeleton/">ui-skeleton</ui-nav-item>
-  <ui-nav-item href="./components/ui-spinner/">ui-spinner</ui-nav-item>
-  <ui-nav-item href="./components/ui-toast-region/">ui-toast-region</ui-nav-item>
-  <ui-nav-section>Forms</ui-nav-section>
-  <ui-nav-item href="./components/ui-button/">ui-button</ui-nav-item>
-  <ui-nav-item href="./components/ui-input/">ui-input</ui-nav-item>
-  <ui-nav-item href="./components/ui-option/">ui-option</ui-nav-item>
-  <ui-nav-item href="./components/ui-option-group/">ui-option-group</ui-nav-item>
-  <ui-nav-item href="./components/ui-option-meta/">ui-option-meta</ui-nav-item>
-  <ui-nav-item href="./components/ui-select/">ui-select</ui-nav-item>
-  <ui-nav-item href="./components/ui-switch/">ui-switch</ui-nav-item>
-  <ui-nav-item href="./components/ui-textarea/">ui-textarea</ui-nav-item>
-  <ui-nav-section>Layout</ui-nav-section>
-  <ui-nav-item href="./components/ui-cluster/">ui-cluster</ui-nav-item>
-  <ui-nav-item href="./components/ui-container/">ui-container</ui-nav-item>
-  <ui-nav-item href="./components/ui-grid/">ui-grid</ui-nav-item>
-  <ui-nav-item href="./components/ui-grid-col/">ui-grid-col</ui-nav-item>
-  <ui-nav-item href="./components/ui-split-pane/">ui-split-pane</ui-nav-item>
-  <ui-nav-item href="./components/ui-stack/">ui-stack</ui-nav-item>
-  <ui-nav-section>Navigation</ui-nav-section>
-  <ui-nav-item href="./components/ui-breadcrumbs/">ui-breadcrumbs</ui-nav-item>
-  <ui-nav-item href="./components/ui-pagination/">ui-pagination</ui-nav-item>
-  <ui-nav-item href="./components/ui-tab/">ui-tab</ui-nav-item>
-  <ui-nav-item href="./components/ui-tab-panel/">ui-tab-panel</ui-nav-item>
-  <ui-nav-item href="./components/ui-tabs/">ui-tabs</ui-nav-item>
-  <ui-nav-section>Overlays</ui-nav-section>
-  <ui-nav-item href="./components/ui-modal/">ui-modal</ui-nav-item>
-  <ui-nav-item href="./components/ui-tooltip/">ui-tooltip</ui-nav-item>
-  <ui-nav-section>Shell</ui-nav-section>
-  <ui-nav-item href="./components/ui-main/">ui-main</ui-nav-item>
-  <ui-nav-item href="./components/ui-nav/">ui-nav</ui-nav-item>
-  <ui-nav-item href="./components/ui-nav-item/">ui-nav-item</ui-nav-item>
-  <ui-nav-item href="./components/ui-nav-section/">ui-nav-section</ui-nav-item>
-  <ui-nav-item href="./components/ui-navbar-link/">ui-navbar-link</ui-nav-item>
-  <ui-nav-item href="./components/ui-shell/">ui-shell</ui-nav-item>
-  <ui-nav-item href="./components/ui-sidebar/">ui-sidebar</ui-nav-item>
-  <ui-nav-item href="./components/ui-sidebar-body/">ui-sidebar-body</ui-nav-item>
-  <ui-nav-item href="./components/ui-sidebar-footer/">ui-sidebar-footer</ui-nav-item>
-  <ui-nav-item href="./components/ui-sidebar-header/">ui-sidebar-header</ui-nav-item>
-  <ui-nav-item href="./components/ui-topbar/">ui-topbar</ui-nav-item>
-  <ui-nav-item href="./components/ui-topbar-left/">ui-topbar-left</ui-nav-item>
-  <ui-nav-item href="./components/ui-topbar-middle/">ui-topbar-middle</ui-nav-item>
-  <ui-nav-item href="./components/ui-topbar-right/">ui-topbar-right</ui-nav-item>
-</ui-sidebar-body>
-</ui-sidebar>
-<main class="docs-main">
-<h1>Kronk UI v2</h1>
-<p>Zero-dependency Custom Elements for the Kronk design system. 54 elements, generated docs, IDE metadata and ASP.NET Core Tag Helpers.</p>
-<p><a href="guides/getting-started/">Get started →</a></p>
-<h2>Components</h2>
-<ul><li><a href="components/ui-alert/"><code>ui-alert</code></a> — Inline status message.</li><li><a href="components/ui-avatar/"><code>ui-avatar</code></a> — User avatar with image, initials or icon fallback.</li><li><a href="components/ui-badge/"><code>ui-badge</code></a> — Small status label.</li><li><a href="components/ui-breadcrumbs/"><code>ui-breadcrumbs</code></a> — Breadcrumb trail.</li><li><a href="components/ui-button/"><code>ui-button</code></a> — Styled button or link.</li><li><a href="components/ui-card/"><code>ui-card</code></a> — Surface container with optional header, body and footer.</li><li><a href="components/ui-card-body/"><code>ui-card-body</code></a> — Card body.</li><li><a href="components/ui-card-footer/"><code>ui-card-footer</code></a> — Card footer.</li><li><a href="components/ui-card-header/"><code>ui-card-header</code></a> — Card header.</li><li><a href="components/ui-cluster/"><code>ui-cluster</code></a> — Horizontal, wrapping layout primitive.</li><li><a href="components/ui-container/"><code>ui-container</code></a> — Centred, width-constrained page container.</li><li><a href="components/ui-details/"><code>ui-details</code></a> — Disclosure built on native &lt;details&gt;.</li><li><a href="components/ui-empty-state/"><code>ui-empty-state</code></a> — Placeholder for empty content with an optional action.</li><li><a href="components/ui-grid/"><code>ui-grid</code></a> — Column grid.</li><li><a href="components/ui-grid-col/"><code>ui-grid-col</code></a> — Grid column spanning several tracks.</li><li><a href="components/ui-header/"><code>ui-header</code></a> — Semantic heading.</li><li><a href="components/ui-icon/"><code>ui-icon</code></a> — Font Awesome icon.</li><li><a href="components/ui-input/"><code>ui-input</code></a> — Labelled native input (text, email, password, number, date, file, color, checkbox, radio, range, …).</li><li><a href="components/ui-kbd/"><code>ui-kbd</code></a> — Keyboard shortcut hint.</li><li><a href="components/ui-main/"><code>ui-main</code></a> — Main content area.</li><li><a href="components/ui-modal/"><code>ui-modal</code></a> — Native &lt;dialog&gt; with promise-based open and close.</li><li><a href="components/ui-nav/"><code>ui-nav</code></a> — Navigation list.</li><li><a href="components/ui-nav-item/"><code>ui-nav-item</code></a> — Navigation item with icon and label.</li><li><a href="components/ui-nav-section/"><code>ui-nav-section</code></a> — Navigation section.</li><li><a href="components/ui-navbar-link/"><code>ui-navbar-link</code></a> — Top bar link with optional icon.</li><li><a href="components/ui-option/"><code>ui-option</code></a> — Declarative option for ui-select.</li><li><a href="components/ui-option-group/"><code>ui-option-group</code></a> — Group of ui-option elements.</li><li><a href="components/ui-option-meta/"><code>ui-option-meta</code></a> — Secondary text displayed beside an option label (excluded from filtering and the selected label).</li><li><a href="components/ui-pagination/"><code>ui-pagination</code></a> — Page selector.</li><li><a href="components/ui-progress/"><code>ui-progress</code></a> — Progress bar.</li><li><a href="components/ui-select/"><code>ui-select</code></a> — Native, searchable, or inline select control.</li><li><a href="components/ui-shell/"><code>ui-shell</code></a> — Application shell with collapsible sidebar and top bar.</li><li><a href="components/ui-sidebar/"><code>ui-sidebar</code></a> — Application sidebar.</li><li><a href="components/ui-sidebar-body/"><code>ui-sidebar-body</code></a> — Sidebar body.</li><li><a href="components/ui-sidebar-footer/"><code>ui-sidebar-footer</code></a> — Sidebar footer.</li><li><a href="components/ui-sidebar-header/"><code>ui-sidebar-header</code></a> — Sidebar header.</li><li><a href="components/ui-skeleton/"><code>ui-skeleton</code></a> — Loading placeholder.</li><li><a href="components/ui-spinner/"><code>ui-spinner</code></a> — Loading indicator.</li><li><a href="components/ui-split-pane/"><code>ui-split-pane</code></a> — Two resizable panes with a draggable, keyboard-accessible divider.</li><li><a href="components/ui-stack/"><code>ui-stack</code></a> — Vertical layout primitive.</li><li><a href="components/ui-switch/"><code>ui-switch</code></a> — Toggle switch backed by a native checkbox.</li><li><a href="components/ui-tab/"><code>ui-tab</code></a> — Tab trigger inside ui-tabs.</li><li><a href="components/ui-tab-panel/"><code>ui-tab-panel</code></a> — Panel shown for the matching ui-tab.</li><li><a href="components/ui-table/"><code>ui-table</code></a> — Styled wrapper for a native table.</li><li><a href="components/ui-table-wrapper/"><code>ui-table-wrapper</code></a> — Horizontal scroll wrapper for tables.</li><li><a href="components/ui-tabs/"><code>ui-tabs</code></a> — Tabbed content with full keyboard and ARIA support.</li><li><a href="components/ui-textarea/"><code>ui-textarea</code></a> — Labelled multi-line text input.</li><li><a href="components/ui-theme-toggle/"><code>ui-theme-toggle</code></a> — Cycles light, dark and system theme through UI.theme.</li><li><a href="components/ui-toast-region/"><code>ui-toast-region</code></a> — Stacking region for toasts; created on demand by UI.toast().</li><li><a href="components/ui-tooltip/"><code>ui-tooltip</code></a> — Accessible tooltip attached to an anchor element.</li><li><a href="components/ui-topbar/"><code>ui-topbar</code></a> — Application top bar.</li><li><a href="components/ui-topbar-left/"><code>ui-topbar-left</code></a> — Left content of topbar.</li><li><a href="components/ui-topbar-middle/"><code>ui-topbar-middle</code></a> — Middle content of topbar.</li><li><a href="components/ui-topbar-right/"><code>ui-topbar-right</code></a> — Right content of topbar.</li></ul>
-<h2>Changelog</h2><h2 id="2-0-0-alpha-1">2.0.0-alpha.1</h2>
-<ul><li>Initial v2 rewrite: Custom Elements runtime, template engine, services, 51 elements, generated docs and IDE metadata, ASP.NET Core tag helpers.</li></ul>
-</main>
-</ui-shell>
-<dialog id="search-dialog"><input id="search-input" class="ui-input" type="search" placeholder="Search docs…" aria-label="Search docs"><ul id="search-results"></ul></dialog>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Kronk UI · generated reference</p>
+        <h1>Components, in context.</h1>
+        <p>Browse live previews of every documented element. Search by tag, inspect its API, and expand an example to see the markup.</p>
+        <div class="hero-meta"><span>33 components</span><span>44 composites</span><span>77 elements total</span></div>
+      </div>
+      <ui-theme-toggle></ui-theme-toggle>
+    </header>
+    <div class="layout">
+      <aside class="sidebar" aria-label="Component navigation">
+        <label for="element-search">Find an element</label>
+        <input id="element-search" type="search" placeholder="Search tags and descriptions">
+        <nav>
 
-<script src="./dist/latest/ui.js"></script>
-<script src="./site.js"></script>
+          <section>
+            <h2>Components</h2>
+            <ul><li data-nav-category="component"><a href="#ui-alert">ui-alert</a></li><li data-nav-category="component"><a href="#ui-avatar">ui-avatar</a></li><li data-nav-category="component"><a href="#ui-badge">ui-badge</a></li><li data-nav-category="component"><a href="#ui-breadcrumbs">ui-breadcrumbs</a></li><li data-nav-category="component"><a href="#ui-button">ui-button</a></li><li data-nav-category="component"><a href="#ui-checkbox">ui-checkbox</a></li><li data-nav-category="component"><a href="#ui-chip">ui-chip</a></li><li data-nav-category="component"><a href="#ui-cluster">ui-cluster</a></li><li data-nav-category="component"><a href="#ui-container">ui-container</a></li><li data-nav-category="component"><a href="#ui-details">ui-details</a></li><li data-nav-category="component"><a href="#ui-divider">ui-divider</a></li><li data-nav-category="component"><a href="#ui-empty-state">ui-empty-state</a></li><li data-nav-category="component"><a href="#ui-grid">ui-grid</a></li><li data-nav-category="component"><a href="#ui-grid-col">ui-grid-col</a></li><li data-nav-category="component"><a href="#ui-header">ui-header</a></li><li data-nav-category="component"><a href="#ui-icon">ui-icon</a></li><li data-nav-category="component"><a href="#ui-input">ui-input</a></li><li data-nav-category="component"><a href="#ui-kbd">ui-kbd</a></li><li data-nav-category="component"><a href="#ui-meter">ui-meter</a></li><li data-nav-category="component"><a href="#ui-pagination">ui-pagination</a></li><li data-nav-category="component"><a href="#ui-progress">ui-progress</a></li><li data-nav-category="component"><a href="#ui-radio">ui-radio</a></li><li data-nav-category="component"><a href="#ui-rating">ui-rating</a></li><li data-nav-category="component"><a href="#ui-skeleton">ui-skeleton</a></li><li data-nav-category="component"><a href="#ui-spinner">ui-spinner</a></li><li data-nav-category="component"><a href="#ui-stack">ui-stack</a></li><li data-nav-category="component"><a href="#ui-stat-sparkline">ui-stat-sparkline</a></li><li data-nav-category="component"><a href="#ui-switch">ui-switch</a></li><li data-nav-category="component"><a href="#ui-table">ui-table</a></li><li data-nav-category="component"><a href="#ui-table-wrapper">ui-table-wrapper</a></li><li data-nav-category="component"><a href="#ui-textarea">ui-textarea</a></li><li data-nav-category="component"><a href="#ui-theme-toggle">ui-theme-toggle</a></li><li data-nav-category="component"><a href="#ui-tooltip">ui-tooltip</a></li></ul>
+          </section>
+          <section>
+            <h2>Composites</h2>
+            <ul><li data-nav-category="composite"><a href="#ui-accordion">ui-accordion</a></li><li data-nav-category="composite"><a href="#ui-accordion-item">ui-accordion-item</a></li><li data-nav-category="composite"><a href="#ui-avatar-group">ui-avatar-group</a></li><li data-nav-category="composite"><a href="#ui-card">ui-card</a></li><li data-nav-category="composite"><a href="#ui-card-body">ui-card-body</a></li><li data-nav-category="composite"><a href="#ui-card-footer">ui-card-footer</a></li><li data-nav-category="composite"><a href="#ui-card-header">ui-card-header</a></li><li data-nav-category="composite"><a href="#ui-checkbox-group">ui-checkbox-group</a></li><li data-nav-category="composite"><a href="#ui-chip-group">ui-chip-group</a></li><li data-nav-category="composite"><a href="#ui-confirm-modal">ui-confirm-modal</a></li><li data-nav-category="composite"><a href="#ui-data-grid">ui-data-grid</a></li><li data-nav-category="composite"><a href="#ui-data-list">ui-data-list</a></li><li data-nav-category="composite"><a href="#ui-data-table">ui-data-table</a></li><li data-nav-category="composite"><a href="#ui-field">ui-field</a></li><li data-nav-category="composite"><a href="#ui-list-item">ui-list-item</a></li><li data-nav-category="composite"><a href="#ui-main">ui-main</a></li><li data-nav-category="composite"><a href="#ui-master-slave">ui-master-slave</a></li><li data-nav-category="composite"><a href="#ui-modal">ui-modal</a></li><li data-nav-category="composite"><a href="#ui-nav">ui-nav</a></li><li data-nav-category="composite"><a href="#ui-nav-item">ui-nav-item</a></li><li data-nav-category="composite"><a href="#ui-nav-section">ui-nav-section</a></li><li data-nav-category="composite"><a href="#ui-navbar-link">ui-navbar-link</a></li><li data-nav-category="composite"><a href="#ui-option">ui-option</a></li><li data-nav-category="composite"><a href="#ui-option-group">ui-option-group</a></li><li data-nav-category="composite"><a href="#ui-option-meta">ui-option-meta</a></li><li data-nav-category="composite"><a href="#ui-radio-group">ui-radio-group</a></li><li data-nav-category="composite"><a href="#ui-select">ui-select</a></li><li data-nav-category="composite"><a href="#ui-shell">ui-shell</a></li><li data-nav-category="composite"><a href="#ui-sidebar">ui-sidebar</a></li><li data-nav-category="composite"><a href="#ui-sidebar-body">ui-sidebar-body</a></li><li data-nav-category="composite"><a href="#ui-sidebar-footer">ui-sidebar-footer</a></li><li data-nav-category="composite"><a href="#ui-sidebar-header">ui-sidebar-header</a></li><li data-nav-category="composite"><a href="#ui-split-pane">ui-split-pane</a></li><li data-nav-category="composite"><a href="#ui-stat">ui-stat</a></li><li data-nav-category="composite"><a href="#ui-stat-group">ui-stat-group</a></li><li data-nav-category="composite"><a href="#ui-tab">ui-tab</a></li><li data-nav-category="composite"><a href="#ui-tab-panel">ui-tab-panel</a></li><li data-nav-category="composite"><a href="#ui-tabs">ui-tabs</a></li><li data-nav-category="composite"><a href="#ui-timeline">ui-timeline</a></li><li data-nav-category="composite"><a href="#ui-toast-region">ui-toast-region</a></li><li data-nav-category="composite"><a href="#ui-topbar">ui-topbar</a></li><li data-nav-category="composite"><a href="#ui-topbar-left">ui-topbar-left</a></li><li data-nav-category="composite"><a href="#ui-topbar-middle">ui-topbar-middle</a></li><li data-nav-category="composite"><a href="#ui-topbar-right">ui-topbar-right</a></li></ul>
+          </section>
+        </nav>
+      </aside>
+      <section class="content" aria-label="Element reference">
+        <p class="empty" id="no-results">No matching elements.</p>
+
+      <article class="element-card" id="ui-accordion" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-accordion&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-accordion" aria-label="Link to ui-accordion">#</a>
+        </header>
+        <p class="description">Groups disclosure items and optionally limits the group to one open item.</p>
+        <h3>Attributes</h3><ul><li><code>multiple: Allow more than one item to stay open.</code></li></ul>
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-accordion example 1">
+            <template class="preview-template"><ui-accordion><ui-accordion-item heading="First section">First content</ui-accordion-item><ui-accordion-item heading="Second section">Second content</ui-accordion-item></ui-accordion></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-accordion&gt;&lt;ui-accordion-item heading=&quot;First section&quot;&gt;First content&lt;/ui-accordion-item&gt;&lt;ui-accordion-item heading=&quot;Second section&quot;&gt;Second content&lt;/ui-accordion-item&gt;&lt;/ui-accordion&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-accordion example 2">
+            <template class="preview-template"><ui-accordion multiple><ui-accordion-item heading="Profile" open>Profile settings</ui-accordion-item><ui-accordion-item heading="Security">Security settings</ui-accordion-item></ui-accordion></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-accordion multiple&gt;&lt;ui-accordion-item heading=&quot;Profile&quot; open&gt;Profile settings&lt;/ui-accordion-item&gt;&lt;ui-accordion-item heading=&quot;Security&quot;&gt;Security settings&lt;/ui-accordion-item&gt;&lt;/ui-accordion&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-accordion-item" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-accordion-item&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-accordion-item" aria-label="Link to ui-accordion-item">#</a>
+        </header>
+        <p class="description">Native disclosure item for use inside an accordion.</p>
+        <h3>Attributes</h3><ul><li><code>heading: Disclosure summary.</code></li><li><code>subheading: Supporting summary text.</code></li><li><code>open: Start expanded and reflect the current state.</code></li><li><code>disabled: Prevent the user from toggling the item.</code></li></ul>
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-accordion-item example 1">
+            <template class="preview-template"><ui-accordion-item heading="Shipping">Orders ship within two business days.</ui-accordion-item></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-accordion-item heading=&quot;Shipping&quot;&gt;Orders ship within two business days.&lt;/ui-accordion-item&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-accordion-item example 2">
+            <template class="preview-template"><ui-accordion-item heading="Returns" subheading="30-day return window" open>Return unused items within 30 days.</ui-accordion-item></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-accordion-item heading=&quot;Returns&quot; subheading=&quot;30-day return window&quot; open&gt;Return unused items within 30 days.&lt;/ui-accordion-item&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-alert" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-alert&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-alert" aria-label="Link to ui-alert">#</a>
+        </header>
+        <p class="description">Inline status message with optional heading.</p>
+        <h3>Attributes</h3><ul><li><code>variant: Alert color variant.</code></li><li><code>heading: Optional alert title.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>variant: info, success, warning, danger</code></li></ul>
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-alert example 1">
+            <template class="preview-template"><ui-alert>Changes saved.</ui-alert></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-alert&gt;Changes saved.&lt;/ui-alert&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-alert example 2">
+            <template class="preview-template"><ui-alert variant="warning" heading="Attention">Check your input.</ui-alert></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-alert variant=&quot;warning&quot; heading=&quot;Attention&quot;&gt;Check your input.&lt;/ui-alert&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-avatar" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-avatar&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-avatar" aria-label="Link to ui-avatar">#</a>
+        </header>
+        <p class="description">Displays an image, initials, or a fallback user icon.</p>
+        <h3>Attributes</h3><ul><li><code>src: Image URL.</code></li><li><code>name: Name used for alt text and initials.</code></li><li><code>size: Avatar size modifier.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>size: sm, lg</code></li></ul>
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-avatar example 1">
+            <template class="preview-template"><ui-avatar name="Ada Lovelace"></ui-avatar></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-avatar name=&quot;Ada Lovelace&quot;&gt;&lt;/ui-avatar&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-avatar example 2">
+            <template class="preview-template"><ui-avatar src="/ada.jpg" name="Ada Lovelace" size="lg"></ui-avatar></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-avatar src=&quot;/ada.jpg&quot; name=&quot;Ada Lovelace&quot; size=&quot;lg&quot;&gt;&lt;/ui-avatar&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-avatar-group" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-avatar-group&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-avatar-group" aria-label="Link to ui-avatar-group">#</a>
+        </header>
+        <p class="description">Groups avatars and exposes a shared accessible label.</p>
+        <h3>Attributes</h3><ul><li><code>label: Accessible name for the avatar group.</code></li></ul>
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-avatar-group example 1">
+            <template class="preview-template"><ui-avatar-group label="Project team"><ui-avatar name="Ada Lovelace"></ui-avatar><ui-avatar name="Grace Hopper"></ui-avatar><ui-avatar name="Alan Turing"></ui-avatar></ui-avatar-group></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-avatar-group label=&quot;Project team&quot;&gt;&lt;ui-avatar name=&quot;Ada Lovelace&quot;&gt;&lt;/ui-avatar&gt;&lt;ui-avatar name=&quot;Grace Hopper&quot;&gt;&lt;/ui-avatar&gt;&lt;ui-avatar name=&quot;Alan Turing&quot;&gt;&lt;/ui-avatar&gt;&lt;/ui-avatar-group&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-avatar-group example 2">
+            <template class="preview-template"><ui-avatar-group label="Reviewers"><ui-avatar name="Katherine Johnson" size="sm"></ui-avatar><ui-avatar name="Margaret Hamilton" size="sm"></ui-avatar></ui-avatar-group></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-avatar-group label=&quot;Reviewers&quot;&gt;&lt;ui-avatar name=&quot;Katherine Johnson&quot; size=&quot;sm&quot;&gt;&lt;/ui-avatar&gt;&lt;ui-avatar name=&quot;Margaret Hamilton&quot; size=&quot;sm&quot;&gt;&lt;/ui-avatar&gt;&lt;/ui-avatar-group&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-badge" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-badge&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-badge" aria-label="Link to ui-badge">#</a>
+        </header>
+        <p class="description">Displays a small status label.</p>
+        <h3>Attributes</h3><ul><li><code>variant: Color variant.</code></li><li><code>outline: Use the outlined style.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>variant: primary, success, warning, danger, info</code></li><li><code>outline: boolean</code></li></ul>
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-badge example 1">
+            <template class="preview-template"><ui-badge>New</ui-badge></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-badge&gt;New&lt;/ui-badge&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-badge example 2">
+            <template class="preview-template"><ui-badge variant="success" outline>Complete</ui-badge></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-badge variant=&quot;success&quot; outline&gt;Complete&lt;/ui-badge&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-breadcrumbs" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-breadcrumbs&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-breadcrumbs" aria-label="Link to ui-breadcrumbs">#</a>
+        </header>
+        <p class="description">Wraps slotted items in an accessible breadcrumb navigation.</p>
+
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-breadcrumbs example 1">
+            <template class="preview-template"><ui-breadcrumbs><a href="/">Home</a><a href="/projects">Projects</a><span>Current</span></ui-breadcrumbs></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-breadcrumbs&gt;&lt;a href=&quot;/&quot;&gt;Home&lt;/a&gt;&lt;a href=&quot;/projects&quot;&gt;Projects&lt;/a&gt;&lt;span&gt;Current&lt;/span&gt;&lt;/ui-breadcrumbs&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-breadcrumbs example 2">
+            <template class="preview-template"><ui-breadcrumbs><a href="/">Home</a><span>Settings</span></ui-breadcrumbs></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-breadcrumbs&gt;&lt;a href=&quot;/&quot;&gt;Home&lt;/a&gt;&lt;span&gt;Settings&lt;/span&gt;&lt;/ui-breadcrumbs&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-button" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-button&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-button" aria-label="Link to ui-button">#</a>
+        </header>
+        <p class="description">Styled button or link.</p>
+        <h3>Attributes</h3><ul><li><code>type: Native button type (button, submit, reset).</code></li><li><code>href: Render as a link when provided.</code></li><li><code>variant: Visual style.</code></li><li><code>icon-only: Apply icon-only styling.</code></li><li><code>primary: Apply primary styling.</code></li><li><code>disabled: Disable the control.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>variant: primary, secondary, danger, ghost</code></li><li><code>primary: boolean</code></li><li><code>icon-only: boolean</code></li></ul>
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-button example 1">
+            <template class="preview-template"><ui-button>Save</ui-button></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-button&gt;Save&lt;/ui-button&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-button example 2">
+            <template class="preview-template"><ui-button primary type="submit">Submit</ui-button></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-button primary type=&quot;submit&quot;&gt;Submit&lt;/ui-button&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-card" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-card&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-card" aria-label="Link to ui-card">#</a>
+        </header>
+        <p class="description">Surface container for content and optional card sections.</p>
+        <h3>Attributes</h3><ul><li><code>size: Card size.</code></li><li><code>flat: Remove the shadow.</code></li><li><code>ghost: Use a transparent surface.</code></li><li><code>primary: Use the primary accent.</code></li><li><code>dashed: Use a dashed border.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>size: sm, lg</code></li><li><code>flat: boolean</code></li><li><code>ghost: boolean</code></li><li><code>primary: boolean</code></li><li><code>dashed: boolean</code></li></ul>
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-card example 1">
+            <template class="preview-template"><ui-card><ui-card-body>Content</ui-card-body></ui-card></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-card&gt;&lt;ui-card-body&gt;Content&lt;/ui-card-body&gt;&lt;/ui-card&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-card example 2">
+            <template class="preview-template"><ui-card dashed size="lg"><ui-card-header>Title</ui-card-header><ui-card-body>Content</ui-card-body></ui-card></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-card dashed size=&quot;lg&quot;&gt;&lt;ui-card-header&gt;Title&lt;/ui-card-header&gt;&lt;ui-card-body&gt;Content&lt;/ui-card-body&gt;&lt;/ui-card&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-card-body" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-card-body&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-card-body" aria-label="Link to ui-card-body">#</a>
+        </header>
+        <p class="description">Body section for a card.</p>
+
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-card-body example 1">
+            <template class="preview-template"><ui-card><ui-card-body>Main content</ui-card-body></ui-card></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-card&gt;&lt;ui-card-body&gt;Main content&lt;/ui-card-body&gt;&lt;/ui-card&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-card-footer" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-card-footer&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-card-footer" aria-label="Link to ui-card-footer">#</a>
+        </header>
+        <p class="description">Footer section for a card.</p>
+
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-card-footer example 1">
+            <template class="preview-template"><ui-card><ui-card-footer>Actions</ui-card-footer></ui-card></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-card&gt;&lt;ui-card-footer&gt;Actions&lt;/ui-card-footer&gt;&lt;/ui-card&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-card-header" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-card-header&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-card-header" aria-label="Link to ui-card-header">#</a>
+        </header>
+        <p class="description">Header section for a card.</p>
+
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-card-header example 1">
+            <template class="preview-template"><ui-card><ui-card-header>Account</ui-card-header></ui-card></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-card&gt;&lt;ui-card-header&gt;Account&lt;/ui-card-header&gt;&lt;/ui-card&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-checkbox" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-checkbox&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-checkbox" aria-label="Link to ui-checkbox">#</a>
+        </header>
+        <p class="description">Labeled checkbox backed by a native form control.</p>
+        <h3>Attributes</h3><ul><li><code>name: Form field name.</code></li><li><code>value: Submitted value when checked.</code></li><li><code>label: Visible label.</code></li><li><code>aria-label: Accessible label when no visible label is provided.</code></li><li><code>checked: Initial and current checked state.</code></li><li><code>required: Mark the checkbox as required.</code></li><li><code>disabled: Disable the checkbox.</code></li></ul>
+
+        <h3>Public methods</h3><ul><li><code>checkValidity()</code> — Return whether the underlying checkbox satisfies its constraints.</li><li><code>reportValidity()</code> — Check constraints and display the browser&#39;s validation message when invalid.</li><li><code>setCustomValidity(message)</code> — Set a custom validation message on the underlying checkbox.</li><li><code>focus(options)</code> — Focus the underlying checkbox.</li><li><code>reset()</code> — Restore the checked and value state captured when the element initialized.</li></ul>
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-checkbox example 1">
+            <template class="preview-template"><ui-checkbox label="Subscribe to updates" name="subscribe"></ui-checkbox></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-checkbox label=&quot;Subscribe to updates&quot; name=&quot;subscribe&quot;&gt;&lt;/ui-checkbox&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-checkbox example 2">
+            <template class="preview-template"><ui-checkbox label="Accept the terms" name="terms" value="accepted" required></ui-checkbox></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-checkbox label=&quot;Accept the terms&quot; name=&quot;terms&quot; value=&quot;accepted&quot; required&gt;&lt;/ui-checkbox&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-checkbox-group" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-checkbox-group&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-checkbox-group" aria-label="Link to ui-checkbox-group">#</a>
+        </header>
+        <p class="description">Groups related checkboxes under a shared legend and form name.</p>
+        <h3>Attributes</h3><ul><li><code>label: Accessible group legend.</code></li><li><code>name: Name applied to checkbox values in this group.</code></li><li><code>disabled: Disable all choices in the group.</code></li></ul>
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-checkbox-group example 1">
+            <template class="preview-template"><ui-checkbox-group label="Topics" name="topics"><ui-checkbox label="Design" value="design"></ui-checkbox><ui-checkbox label="Engineering" value="engineering" checked></ui-checkbox></ui-checkbox-group></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-checkbox-group label=&quot;Topics&quot; name=&quot;topics&quot;&gt;&lt;ui-checkbox label=&quot;Design&quot; value=&quot;design&quot;&gt;&lt;/ui-checkbox&gt;&lt;ui-checkbox label=&quot;Engineering&quot; value=&quot;engineering&quot; checked&gt;&lt;/ui-checkbox&gt;&lt;/ui-checkbox-group&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-checkbox-group example 2">
+            <template class="preview-template"><ui-checkbox-group label="Notifications" name="notifications"><ui-checkbox label="Product updates" value="product"></ui-checkbox><ui-checkbox label="Release notes" value="releases"></ui-checkbox></ui-checkbox-group></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-checkbox-group label=&quot;Notifications&quot; name=&quot;notifications&quot;&gt;&lt;ui-checkbox label=&quot;Product updates&quot; value=&quot;product&quot;&gt;&lt;/ui-checkbox&gt;&lt;ui-checkbox label=&quot;Release notes&quot; value=&quot;releases&quot;&gt;&lt;/ui-checkbox&gt;&lt;/ui-checkbox-group&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-chip" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-chip&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-chip" aria-label="Link to ui-chip">#</a>
+        </header>
+        <p class="description">Compact label for a category, filter, or status, optionally dismissible.</p>
+        <h3>Attributes</h3><ul><li><code>variant: Color treatment.</code></li><li><code>dismissible: Show a button that removes the chip.</code></li><li><code>disabled: Disable chip dismissal.</code></li><li><code>aria-label: Accessible name for a dismissible chip.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>variant: primary, success, warning, danger, info</code></li><li><code>dismissible: boolean</code></li><li><code>disabled: boolean</code></li></ul>
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-chip example 1">
+            <template class="preview-template"><ui-chip>Design</ui-chip></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-chip&gt;Design&lt;/ui-chip&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-chip example 2">
+            <template class="preview-template"><ui-chip variant="success">Published</ui-chip></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-chip variant=&quot;success&quot;&gt;Published&lt;/ui-chip&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-chip example 3">
+            <template class="preview-template"><ui-chip variant="primary" dismissible aria-label="Remove Design filter">Design</ui-chip></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-chip variant=&quot;primary&quot; dismissible aria-label=&quot;Remove Design filter&quot;&gt;Design&lt;/ui-chip&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-chip-group" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-chip-group&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-chip-group" aria-label="Link to ui-chip-group">#</a>
+        </header>
+        <p class="description">Wraps related chips with an optional accessible group label.</p>
+        <h3>Attributes</h3><ul><li><code>label: Accessible name for the chip group.</code></li></ul>
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-chip-group example 1">
+            <template class="preview-template"><ui-chip-group label="Applied filters"><ui-chip variant="primary">Design</ui-chip><ui-chip variant="info">Assigned to me</ui-chip></ui-chip-group></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-chip-group label=&quot;Applied filters&quot;&gt;&lt;ui-chip variant=&quot;primary&quot;&gt;Design&lt;/ui-chip&gt;&lt;ui-chip variant=&quot;info&quot;&gt;Assigned to me&lt;/ui-chip&gt;&lt;/ui-chip-group&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-chip-group example 2">
+            <template class="preview-template"><ui-chip-group label="Statuses"><ui-chip variant="success">Published</ui-chip><ui-chip variant="warning">Review</ui-chip><ui-chip variant="danger">Blocked</ui-chip></ui-chip-group></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-chip-group label=&quot;Statuses&quot;&gt;&lt;ui-chip variant=&quot;success&quot;&gt;Published&lt;/ui-chip&gt;&lt;ui-chip variant=&quot;warning&quot;&gt;Review&lt;/ui-chip&gt;&lt;ui-chip variant=&quot;danger&quot;&gt;Blocked&lt;/ui-chip&gt;&lt;/ui-chip-group&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-cluster" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-cluster&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-cluster" aria-label="Link to ui-cluster">#</a>
+        </header>
+        <p class="description">Arranges wrapping content in a cluster.</p>
+        <h3>Attributes</h3><ul><li><code>gap: Spacing preset.</code></li><li><code>between: Distribute items using space-between.</code></li><li><code>horizontal: Lay out content horizontally.</code></li><li><code>end: Align content to the end.</code></li><li><code>nowrap: Prevent wrapping.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>gap: xs, sm, lg</code></li><li><code>between: boolean</code></li><li><code>horizontal: boolean</code></li><li><code>end: boolean</code></li><li><code>nowrap: boolean</code></li></ul>
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-cluster example 1">
+            <template class="preview-template"><ui-cluster><ui-badge>One</ui-badge><ui-badge>Two</ui-badge></ui-cluster></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-cluster&gt;&lt;ui-badge&gt;One&lt;/ui-badge&gt;&lt;ui-badge&gt;Two&lt;/ui-badge&gt;&lt;/ui-cluster&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-cluster example 2">
+            <template class="preview-template"><ui-cluster between><span>Start</span><span>End</span></ui-cluster></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-cluster between&gt;&lt;span&gt;Start&lt;/span&gt;&lt;span&gt;End&lt;/span&gt;&lt;/ui-cluster&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-confirm-modal" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-confirm-modal&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-confirm-modal" aria-label="Link to ui-confirm-modal">#</a>
+        </header>
+        <p class="description">Confirmation dialog with built-in cancel and confirm actions. `show()` and<br>`confirm()` resolve to `true` when confirmed and `false` when cancelled or<br>dismissed. Inherits the heading, size, and dismissal options from `ui-modal`.</p>
+        <h3>Attributes</h3><ul><li><code>confirm-label: Text shown on the confirm action.</code></li><li><code>cancel-label: Text shown on the cancel action.</code></li><li><code>confirm-variant: Button variant for the confirm action.</code></li></ul>
+
+        <h3>Public methods</h3><ul><li><code>show()</code> — Open the dialog and return a promise resolved with the confirmation result.</li><li><code>confirm()</code> — Open the dialog and return a promise resolving to true when confirmed, otherwise false.</li><li><code>close(result, reason)</code> — Close the dialog, resolving its show promise with the result.</li><li><code>hide(result, reason)</code> — Close the dialog; alias for close().</li><li><code>toggle()</code> — Open or close the dialog.</li></ul>
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-confirm-modal example 1">
+            <template class="preview-template"><ui-confirm-modal id="delete-confirm" heading="Delete project?" confirm-label="Delete" confirm-variant="danger">This action cannot be undone.</ui-confirm-modal></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-confirm-modal id=&quot;delete-confirm&quot; heading=&quot;Delete project?&quot; confirm-label=&quot;Delete&quot; confirm-variant=&quot;danger&quot;&gt;This action cannot be undone.&lt;/ui-confirm-modal&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-confirm-modal example 2">
+            <template class="preview-template"><ui-button id="delete-project">Delete</ui-button><ui-confirm-modal id="delete-confirm" heading="Delete item?">Continue?</ui-confirm-modal><script>deleteProject.addEventListener("click", async () => { if (await deleteConfirm.confirm()) deleteProject.textContent = "Confirmed" })</script></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-button id=&quot;delete-project&quot;&gt;Delete&lt;/ui-button&gt;&lt;ui-confirm-modal id=&quot;delete-confirm&quot; heading=&quot;Delete item?&quot;&gt;Continue?&lt;/ui-confirm-modal&gt;&lt;script&gt;deleteProject.addEventListener(&quot;click&quot;, async () =&gt; { if (await deleteConfirm.confirm()) deleteProject.textContent = &quot;Confirmed&quot; })&lt;/script&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-container" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-container&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-container" aria-label="Link to ui-container">#</a>
+        </header>
+        <p class="description">Centers content in a width-constrained container.</p>
+        <h3>Attributes</h3><ul><li><code>size: Maximum width preset.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>size: sm, md, lg, xl, full</code></li></ul>
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-container example 1">
+            <template class="preview-template"><ui-container><p>Page content</p></ui-container></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-container&gt;&lt;p&gt;Page content&lt;/p&gt;&lt;/ui-container&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-container example 2">
+            <template class="preview-template"><ui-container size="sm"><p>Narrow content</p></ui-container></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-container size=&quot;sm&quot;&gt;&lt;p&gt;Narrow content&lt;/p&gt;&lt;/ui-container&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-data-grid" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-data-grid&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-data-grid" aria-label="Link to ui-data-grid">#</a>
+        </header>
+        <p class="description">Displays records in the existing responsive grid and card components. Load<br>records with `load(items)`, append incoming records with `push(...items)`,<br>or set `items`; `renderItem` is also configurable as a JavaScript property.</p>
+        <h3>Attributes</h3><ul><li><code>cols: Number of grid columns.</code></li><li><code>empty-text: Message shown when there are no records.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>cols: 2, 3, 4, 6, 12</code></li></ul>
+        <h3>Public methods</h3><ul><li><code>load(items)</code> — Replace all records and emit ui-data-load.</li><li><code>push(...items)</code> — Append records, emit ui-data-update, and return the new item count.</li></ul>
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-data-grid example 1">
+            <template class="preview-template"><ui-data-grid id="products" cols="3"></ui-data-grid><script>products.load([{name: "Notebook", description: "Hardcover, 160 pages", category: "Stationery"}, {name: "Pen set", description: "Fine-tip, assorted colors", category: "Writing"}])</script></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-data-grid id=&quot;products&quot; cols=&quot;3&quot;&gt;&lt;/ui-data-grid&gt;&lt;script&gt;products.load([{name: &quot;Notebook&quot;, description: &quot;Hardcover, 160 pages&quot;, category: &quot;Stationery&quot;}, {name: &quot;Pen set&quot;, description: &quot;Fine-tip, assorted colors&quot;, category: &quot;Writing&quot;}])&lt;/script&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-data-grid example 2">
+            <template class="preview-template"><ui-data-grid id="products" cols="2"></ui-data-grid><script>products.items = [{name: "Notebook", category: "Stationery"}, {name: "Pen set", category: "Writing"}]; products.renderItem = product => Object.assign(document.createElement("ui-badge"), {textContent: product.category})</script></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-data-grid id=&quot;products&quot; cols=&quot;2&quot;&gt;&lt;/ui-data-grid&gt;&lt;script&gt;products.items = [{name: &quot;Notebook&quot;, category: &quot;Stationery&quot;}, {name: &quot;Pen set&quot;, category: &quot;Writing&quot;}]; products.renderItem = product =&gt; Object.assign(document.createElement(&quot;ui-badge&quot;), {textContent: product.category})&lt;/script&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-data-list" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-data-list&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-data-list" aria-label="Link to ui-data-list">#</a>
+        </header>
+        <p class="description">Renders records as reusable list items. Load records with `load(items)`,<br>append incoming records with `push(...items)`, or set `items`; optionally<br>customize rendering with the `renderItem` property.<br>The renderer may return content or a complete `&lt;ui-list-item&gt;`.</p>
+        <h3>Attributes</h3><ul><li><code>empty-text: Message shown when there are no records.</code></li></ul>
+
+        <h3>Public methods</h3><ul><li><code>load(items)</code> — Replace all records and emit ui-data-load.</li><li><code>push(...items)</code> — Append records, emit ui-data-update, and return the new item count.</li></ul>
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-data-list example 1">
+            <template class="preview-template"><ui-data-list id="people"></ui-data-list><script>people.load([{name: "Ada", description: "Engineer"}])</script></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-data-list id=&quot;people&quot;&gt;&lt;/ui-data-list&gt;&lt;script&gt;people.load([{name: &quot;Ada&quot;, description: &quot;Engineer&quot;}])&lt;/script&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-data-list example 2">
+            <template class="preview-template"><ui-data-list id="people"></ui-data-list><script>people.items = [{name: "Ada Lovelace", role: "Engineer"}, {name: "Grace Hopper", role: "Admiral"}]; people.renderItem = person => Object.assign(document.createElement("ui-badge"), {textContent: person.role})</script></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-data-list id=&quot;people&quot;&gt;&lt;/ui-data-list&gt;&lt;script&gt;people.items = [{name: &quot;Ada Lovelace&quot;, role: &quot;Engineer&quot;}, {name: &quot;Grace Hopper&quot;, role: &quot;Admiral&quot;}]; people.renderItem = person =&gt; Object.assign(document.createElement(&quot;ui-badge&quot;), {textContent: person.role})&lt;/script&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-data-table" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-data-table&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-data-table" aria-label="Link to ui-data-table">#</a>
+        </header>
+        <p class="description">Displays in-memory records with searching, sorting, and pagination.<br>Call `load(items)` or assign the `items` property with an array; use<br>`push(...items)` to append incoming records. Set `columns` as a JavaScript<br>property to configure `{ key, label, sortable }` columns. Emits<br>`ui-data-load` when records are loaded and `ui-data-update` when records<br>are appended.</p>
+        <h3>Attributes</h3><ul><li><code>page-size: Number of records shown per page.</code></li></ul>
+
+        <h3>Public methods</h3><ul><li><code>load(items)</code> — Replace all records and emit ui-data-load.</li><li><code>push(...items)</code> — Append records, emit ui-data-update, and return the new item count.</li></ul>
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-data-table example 1">
+            <template class="preview-template"><ui-data-table id="users" page-size="20"></ui-data-table><script>users.load([{name: "Ada Lovelace", email: "ada@example.com"}, {name: "Grace Hopper", email: "grace@example.com"}])</script></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-data-table id=&quot;users&quot; page-size=&quot;20&quot;&gt;&lt;/ui-data-table&gt;&lt;script&gt;users.load([{name: &quot;Ada Lovelace&quot;, email: &quot;ada@example.com&quot;}, {name: &quot;Grace Hopper&quot;, email: &quot;grace@example.com&quot;}])&lt;/script&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-data-table example 2">
+            <template class="preview-template"><ui-data-table id="users"></ui-data-table><script>users.columns = [{key: "name", label: "Name"}, {key: "email", label: "Email"}]; users.load([{name: "Ada Lovelace", email: "ada@example.com"}, {name: "Grace Hopper", email: "grace@example.com"}])</script></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-data-table id=&quot;users&quot;&gt;&lt;/ui-data-table&gt;&lt;script&gt;users.columns = [{key: &quot;name&quot;, label: &quot;Name&quot;}, {key: &quot;email&quot;, label: &quot;Email&quot;}]; users.load([{name: &quot;Ada Lovelace&quot;, email: &quot;ada@example.com&quot;}, {name: &quot;Grace Hopper&quot;, email: &quot;grace@example.com&quot;}])&lt;/script&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-details" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-details&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-details" aria-label="Link to ui-details">#</a>
+        </header>
+        <p class="description">Disclosure panel backed by native details behavior.</p>
+        <h3>Attributes</h3><ul><li><code>open: Start expanded; reflects the expanded state.</code></li><li><code>heading: Summary heading.</code></li><li><code>subheading: Secondary summary text.</code></li><li><code>group: Close other open details with the same group.</code></li></ul>
+
+        <h3>Public methods</h3><ul><li><code>toggle()</code> — Toggle the expanded state.</li></ul>
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-details example 1">
+            <template class="preview-template"><ui-details heading="More information">Additional content</ui-details></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-details heading=&quot;More information&quot;&gt;Additional content&lt;/ui-details&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-details example 2">
+            <template class="preview-template"><ui-details heading="Advanced" subheading="Optional settings" open>Settings</ui-details></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-details heading=&quot;Advanced&quot; subheading=&quot;Optional settings&quot; open&gt;Settings&lt;/ui-details&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-divider" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-divider&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-divider" aria-label="Link to ui-divider">#</a>
+        </header>
+        <p class="description">Configurable horizontal rule or vertical separator with optional label.</p>
+        <h3>Attributes</h3><ul><li><code>orientation: Separator direction (horizontal or vertical).</code></li><li><code>label: Optional text displayed in the separator and used as its accessible name.</code></li><li><code>aria-label: Accessible name when the divider has no visible label.</code></li><li><code>label-position: Position the label at the start, center, or end.</code></li><li><code>variant: Border color treatment.</code></li><li><code>weight: Rule thickness.</code></li><li><code>pattern: Rule pattern (solid, dashed, or dotted).</code></li><li><code>spacing: Space around the divider.</code></li><li><code>inset: Inset the divider from its container edge.</code></li><li><code>decorative: Hide the divider from assistive technology.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>orientation: horizontal, vertical</code></li><li><code>label-position: start, center, end</code></li><li><code>variant: muted, default, strong, primary</code></li><li><code>weight: thin, regular, thick</code></li><li><code>spacing: none, sm, md, lg</code></li><li><code>inset: boolean</code></li><li><code>decorative: boolean</code></li></ul>
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-divider example 1">
+            <template class="preview-template"><ui-divider></ui-divider></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-divider&gt;&lt;/ui-divider&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-divider example 2">
+            <template class="preview-template"><ui-divider label="Section" label-position="start" variant="strong" weight="thick" spacing="lg" inset></ui-divider></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-divider label=&quot;Section&quot; label-position=&quot;start&quot; variant=&quot;strong&quot; weight=&quot;thick&quot; spacing=&quot;lg&quot; inset&gt;&lt;/ui-divider&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-divider example 3">
+            <template class="preview-template"><ui-divider orientation="vertical" label="or" variant="primary" label-position="center"></ui-divider></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-divider orientation=&quot;vertical&quot; label=&quot;or&quot; variant=&quot;primary&quot; label-position=&quot;center&quot;&gt;&lt;/ui-divider&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-divider example 4">
+            <template class="preview-template"><ui-divider orientation="vertical" weight="thick" spacing="sm" decorative></ui-divider></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-divider orientation=&quot;vertical&quot; weight=&quot;thick&quot; spacing=&quot;sm&quot; decorative&gt;&lt;/ui-divider&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-empty-state" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-empty-state&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-empty-state" aria-label="Link to ui-empty-state">#</a>
+        </header>
+        <p class="description">Placeholder for an empty view, with optional action content.</p>
+        <h3>Attributes</h3><ul><li><code>heading: Empty state title.</code></li><li><code>description: Supporting explanation.</code></li><li><code>icon: Font Awesome icon name.</code></li></ul>
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-empty-state example 1">
+            <template class="preview-template"><ui-empty-state heading="No projects" description="Create one to get started."></ui-empty-state></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-empty-state heading=&quot;No projects&quot; description=&quot;Create one to get started.&quot;&gt;&lt;/ui-empty-state&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-empty-state example 2">
+            <template class="preview-template"><ui-empty-state heading="No results" icon="magnifying-glass"><ui-button slot="action">Clear filters</ui-button></ui-empty-state></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-empty-state heading=&quot;No results&quot; icon=&quot;magnifying-glass&quot;&gt;&lt;ui-button slot=&quot;action&quot;&gt;Clear filters&lt;/ui-button&gt;&lt;/ui-empty-state&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-field" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-field&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-field" aria-label="Link to ui-field">#</a>
+        </header>
+        <p class="description">Adds a shared label, hint, and validation message to one or more form controls.</p>
+        <h3>Attributes</h3><ul><li><code>hint: Additional help text.</code></li><li><code>error: Validation message and invalid state.</code></li><li><code>required: Mark the field control as required.</code></li><li><code>disabled: Disable the field control.</code></li></ul>
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-field example 1">
+            <template class="preview-template"><ui-field hint="We will never share your address."><ui-input label="email" name="email" type="email"></ui-input></ui-field></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-field hint=&quot;We will never share your address.&quot;&gt;&lt;ui-input label=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot;&gt;&lt;/ui-input&gt;&lt;/ui-field&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-field example 2">
+            <template class="preview-template"><ui-field error="Enter at least 3 characters."><ui-input label="Display name" name="display-name"></ui-input></ui-field></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-field error=&quot;Enter at least 3 characters.&quot;&gt;&lt;ui-input label=&quot;Display name&quot; name=&quot;display-name&quot;&gt;&lt;/ui-input&gt;&lt;/ui-field&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-field example 3">
+            <template class="preview-template"><ui-container size="sm">
+  <ui-card>
+    <ui-card-header><h1>Account settings</h1><p>Update your profile details.</p></ui-card-header>
+    <ui-card-body>
+      <form>
+        <ui-stack>
+          <ui-field hint="Use an address you can access.">
+            <ui-input label="Email" name="email" type="email" autocomplete="email" required></ui-input>
+          </ui-field>
+          <ui-field>
+            <ui-input label="Display name" name="display-name" autocomplete="name" required></ui-input>
+          </ui-field>
+          <ui-cluster end>
+            <ui-button type="submit">Save changes</ui-button>
+          </ui-cluster>
+        </ui-stack>
+      </form>
+    </ui-card-body>
+  </ui-card>
+</ui-container></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-container size=&quot;sm&quot;&gt;
+  &lt;ui-card&gt;
+    &lt;ui-card-header&gt;&lt;h1&gt;Account settings&lt;/h1&gt;&lt;p&gt;Update your profile details.&lt;/p&gt;&lt;/ui-card-header&gt;
+    &lt;ui-card-body&gt;
+      &lt;form&gt;
+        &lt;ui-stack&gt;
+          &lt;ui-field hint=&quot;Use an address you can access.&quot;&gt;
+            &lt;ui-input label=&quot;Email&quot; name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;email&quot; required&gt;&lt;/ui-input&gt;
+          &lt;/ui-field&gt;
+          &lt;ui-field&gt;
+            &lt;ui-input label=&quot;Display name&quot; name=&quot;display-name&quot; autocomplete=&quot;name&quot; required&gt;&lt;/ui-input&gt;
+          &lt;/ui-field&gt;
+          &lt;ui-cluster end&gt;
+            &lt;ui-button type=&quot;submit&quot;&gt;Save changes&lt;/ui-button&gt;
+          &lt;/ui-cluster&gt;
+        &lt;/ui-stack&gt;
+      &lt;/form&gt;
+    &lt;/ui-card-body&gt;
+  &lt;/ui-card&gt;
+&lt;/ui-container&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-grid" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-grid&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-grid" aria-label="Link to ui-grid">#</a>
+        </header>
+        <p class="description">Displays children in a column grid.</p>
+        <h3>Attributes</h3><ul><li><code>cols: Number of grid columns.</code></li><li><code>gap: Spacing preset.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>cols: 2, 3, 4, 6, 12</code></li><li><code>gap: sm, lg</code></li></ul>
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-grid example 1">
+            <template class="preview-template"><ui-grid cols="2"><div>One</div><div>Two</div></ui-grid></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-grid cols=&quot;2&quot;&gt;&lt;div&gt;One&lt;/div&gt;&lt;div&gt;Two&lt;/div&gt;&lt;/ui-grid&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-grid example 2">
+            <template class="preview-template"><ui-grid cols="3" gap="lg"><div>A</div><div>B</div><div>C</div></ui-grid></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-grid cols=&quot;3&quot; gap=&quot;lg&quot;&gt;&lt;div&gt;A&lt;/div&gt;&lt;div&gt;B&lt;/div&gt;&lt;div&gt;C&lt;/div&gt;&lt;/ui-grid&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-grid example 3">
+            <template class="preview-template"><ui-grid cols="3" gap="lg">
+  <ui-card><ui-card-body><ui-stat label="Active users" value="1,284" change="+12% this month" trend="up"></ui-stat></ui-card-body></ui-card>
+  <ui-card><ui-card-body><ui-stat label="Projects" value="24"></ui-stat></ui-card-body></ui-card>
+  <ui-card><ui-card-body><ui-stat label="Availability" value="99.9%"></ui-stat></ui-card-body></ui-card>
+</ui-grid></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-grid cols=&quot;3&quot; gap=&quot;lg&quot;&gt;
+  &lt;ui-card&gt;&lt;ui-card-body&gt;&lt;ui-stat label=&quot;Active users&quot; value=&quot;1,284&quot; change=&quot;+12% this month&quot; trend=&quot;up&quot;&gt;&lt;/ui-stat&gt;&lt;/ui-card-body&gt;&lt;/ui-card&gt;
+  &lt;ui-card&gt;&lt;ui-card-body&gt;&lt;ui-stat label=&quot;Projects&quot; value=&quot;24&quot;&gt;&lt;/ui-stat&gt;&lt;/ui-card-body&gt;&lt;/ui-card&gt;
+  &lt;ui-card&gt;&lt;ui-card-body&gt;&lt;ui-stat label=&quot;Availability&quot; value=&quot;99.9%&quot;&gt;&lt;/ui-stat&gt;&lt;/ui-card-body&gt;&lt;/ui-card&gt;
+&lt;/ui-grid&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-grid-col" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-grid-col&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-grid-col" aria-label="Link to ui-grid-col">#</a>
+        </header>
+        <p class="description">Grid item that can span multiple columns.</p>
+        <h3>Attributes</h3><ul><li><code>span: Number of grid columns to span.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>span: 2, 3, 4, 6, 12</code></li></ul>
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-grid-col example 1">
+            <template class="preview-template"><ui-grid cols="2"><ui-grid-col span="2">Full width</ui-grid-col></ui-grid></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-grid cols=&quot;2&quot;&gt;&lt;ui-grid-col span=&quot;2&quot;&gt;Full width&lt;/ui-grid-col&gt;&lt;/ui-grid&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-grid-col example 2">
+            <template class="preview-template"><ui-grid cols="3"><ui-grid-col span="2">Wide</ui-grid-col><ui-grid-col>Narrow</ui-grid-col></ui-grid></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-grid cols=&quot;3&quot;&gt;&lt;ui-grid-col span=&quot;2&quot;&gt;Wide&lt;/ui-grid-col&gt;&lt;ui-grid-col&gt;Narrow&lt;/ui-grid-col&gt;&lt;/ui-grid&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-header" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-header&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-header" aria-label="Link to ui-header">#</a>
+        </header>
+        <p class="description">Renders slotted content as a semantic heading.</p>
+        <h3>Attributes</h3><ul><li><code>level: Heading level from 1 to 6.</code></li><li><code>size: Visual size modifier.</code></li><li><code>muted: Use muted text color.</code></li></ul>
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-header example 1">
+            <template class="preview-template"><ui-header level="1">Page title</ui-header></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-header level=&quot;1&quot;&gt;Page title&lt;/ui-header&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-header example 2">
+            <template class="preview-template"><ui-header level="3" size="xl" muted>Section title</ui-header></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-header level=&quot;3&quot; size=&quot;xl&quot; muted&gt;Section title&lt;/ui-header&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-icon" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-icon&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-icon" aria-label="Link to ui-icon">#</a>
+        </header>
+        <p class="description">Displays a Font Awesome icon.</p>
+        <h3>Attributes</h3><ul><li><code>name: Icon name without its prefix.</code></li><li><code>icon-style: Icon style such as solid or regular.</code></li><li><code>label: Accessible name; omit for decorative icons.</code></li></ul>
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-icon example 1">
+            <template class="preview-template"><ui-icon name="check" label="Completed"></ui-icon></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-icon name=&quot;check&quot; label=&quot;Completed&quot;&gt;&lt;/ui-icon&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-icon example 2">
+            <template class="preview-template"><ui-icon name="star" icon-style="regular"></ui-icon></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-icon name=&quot;star&quot; icon-style=&quot;regular&quot;&gt;&lt;/ui-icon&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-input" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-input&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-input" aria-label="Link to ui-input">#</a>
+        </header>
+        <p class="description">Labeled native input with form integration.</p>
+        <h3>Attributes</h3><ul><li><code>type: Native input type.</code></li><li><code>value: Current value.</code></li><li><code>checked: Checked state for checkbox and radio inputs.</code></li><li><code>placeholder: Placeholder text.</code></li><li><code>name: Form field name.</code></li><li><code>label: Visible label.</code></li><li><code>required: Mark the field as required.</code></li><li><code>readonly: Make the field read-only.</code></li><li><code>disabled: Disable the field.</code></li><li><code>primary: Emphasize the label.</code></li><li><code>min: Minimum numeric or date value.</code></li><li><code>max: Maximum numeric or date value.</code></li><li><code>step: Step interval for numeric inputs.</code></li><li><code>pattern: Regular expression constraint.</code></li><li><code>minlength: Minimum text length.</code></li><li><code>maxlength: Maximum text length.</code></li><li><code>autocomplete: Browser autocomplete hint.</code></li><li><code>inputmode: Virtual keyboard hint.</code></li><li><code>accept: Accepted file types.</code></li><li><code>multiple: Allow multiple selected files.</code></li><li><code>list: ID of a datalist.</code></li><li><code>size: Native input display size.</code></li><li><code>src: Image URL for image-type inputs.</code></li><li><code>alt: Alternative text for image-type inputs.</code></li></ul>
+
+        <h3>Public methods</h3><ul><li><code>checkValidity()</code> — Return whether the underlying input satisfies its constraints.</li><li><code>reportValidity()</code> — Check constraints and display the browser&#39;s validation message when invalid.</li><li><code>setCustomValidity(message)</code> — Set a custom validation message on the underlying input.</li><li><code>focus(options)</code> — Focus the underlying input.</li><li><code>select()</code> — Select the input text when supported by its type.</li><li><code>reset()</code> — Restore the value captured when the element initialized.</li></ul>
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-input example 1">
+            <template class="preview-template"><ui-input label="Email" type="email" name="email"></ui-input></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-input label=&quot;Email&quot; type=&quot;email&quot; name=&quot;email&quot;&gt;&lt;/ui-input&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-input example 2">
+            <template class="preview-template"><ui-input label="Remember me" type="checkbox" checked></ui-input></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-input label=&quot;Remember me&quot; type=&quot;checkbox&quot; checked&gt;&lt;/ui-input&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-kbd" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-kbd&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-kbd" aria-label="Link to ui-kbd">#</a>
+        </header>
+        <p class="description">Formats a keyboard shortcut as key labels.</p>
+        <h3>Attributes</h3><ul><li><code>keys: Shortcut notation such as mod+k.</code></li></ul>
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-kbd example 1">
+            <template class="preview-template"><ui-kbd keys="mod+k"></ui-kbd></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-kbd keys=&quot;mod+k&quot;&gt;&lt;/ui-kbd&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-kbd example 2">
+            <template class="preview-template"><ui-kbd keys="shift+/"></ui-kbd></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-kbd keys=&quot;shift+/&quot;&gt;&lt;/ui-kbd&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-list-item" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-list-item&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-list-item" aria-label="Link to ui-list-item">#</a>
+        </header>
+        <p class="description">Reusable list entry with leading, content, trailing, and actions regions.<br>Put child elements in a region with `slot=&quot;leading&quot;`, `slot=&quot;content&quot;`,<br>`slot=&quot;trailing&quot;`, or `slot=&quot;actions&quot;`.</p>
+        <h3>Attributes</h3><ul><li><code>selected: Mark the entry as selected.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>selected: boolean</code></li></ul>
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-list-item example 1">
+            <template class="preview-template"><ui-list-item><ui-avatar slot="leading" name="Ada"></ui-avatar><span slot="content">Ada Lovelace</span><ui-button slot="actions">Open</ui-button></ui-list-item></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-list-item&gt;&lt;ui-avatar slot=&quot;leading&quot; name=&quot;Ada&quot;&gt;&lt;/ui-avatar&gt;&lt;span slot=&quot;content&quot;&gt;Ada Lovelace&lt;/span&gt;&lt;ui-button slot=&quot;actions&quot;&gt;Open&lt;/ui-button&gt;&lt;/ui-list-item&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-list-item example 2">
+            <template class="preview-template"><ui-list-item selected><span slot="content">Current record</span><span slot="trailing">Today</span></ui-list-item></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-list-item selected&gt;&lt;span slot=&quot;content&quot;&gt;Current record&lt;/span&gt;&lt;span slot=&quot;trailing&quot;&gt;Today&lt;/span&gt;&lt;/ui-list-item&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-main" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-main&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-main" aria-label="Link to ui-main">#</a>
+        </header>
+        <p class="description">Main page area within an application shell.</p>
+
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-main example 1">
+            <template class="preview-template"><ui-shell><ui-main><h1>Dashboard</h1></ui-main></ui-shell></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-shell&gt;&lt;ui-main&gt;&lt;h1&gt;Dashboard&lt;/h1&gt;&lt;/ui-main&gt;&lt;/ui-shell&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-main example 2">
+            <template class="preview-template"><ui-main><ui-container><p>Page content</p></ui-container></ui-main></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-main&gt;&lt;ui-container&gt;&lt;p&gt;Page content&lt;/p&gt;&lt;/ui-container&gt;&lt;/ui-main&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-master-slave" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-master-slave&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-master-slave" aria-label="Link to ui-master-slave">#</a>
+        </header>
+        <p class="description">Displays selectable records in a master panel and a callback-rendered slave<br>panel. Load options with `load(items)` and set the `onSelect` callback,<br>which receives the selected item, slave view element, and item index.<br>@method load(items): Replace all options, clear the selection, and return this element.<br>@method select(index): Select an option by its zero-based index and return the selected item.</p>
+
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-master-slave example 1">
+            <template class="preview-template"><ui-master-slave id="editor"></ui-master-slave><script>editor.load([{name: "Alpha", description: "First item"}, {name: "Beta", description: "Second item"}]); editor.onSelect = (record, view) => { view.textContent = record.description }</script></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-master-slave id=&quot;editor&quot;&gt;&lt;/ui-master-slave&gt;&lt;script&gt;editor.load([{name: &quot;Alpha&quot;, description: &quot;First item&quot;}, {name: &quot;Beta&quot;, description: &quot;Second item&quot;}]); editor.onSelect = (record, view) =&gt; { view.textContent = record.description }&lt;/script&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-master-slave example 2">
+            <template class="preview-template"><ui-master-slave id="editor"></ui-master-slave><script>editor.renderItem = record => record.name; editor.load([{name: "Alpha", description: "First item"}, {name: "Beta", description: "Second item"}]); editor.onSelect = (record, view) => { view.textContent = record.description }</script></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-master-slave id=&quot;editor&quot;&gt;&lt;/ui-master-slave&gt;&lt;script&gt;editor.renderItem = record =&gt; record.name; editor.load([{name: &quot;Alpha&quot;, description: &quot;First item&quot;}, {name: &quot;Beta&quot;, description: &quot;Second item&quot;}]); editor.onSelect = (record, view) =&gt; { view.textContent = record.description }&lt;/script&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-meter" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-meter&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-meter" aria-label="Link to ui-meter">#</a>
+        </header>
+        <p class="description">Shows a scalar measurement on a native meter scale.</p>
+        <h3>Attributes</h3><ul><li><code>label: Accessible name and optional visible label.</code></li><li><code>value: Current measured value.</code></li><li><code>min: Minimum scale value.</code></li><li><code>max: Maximum scale value.</code></li><li><code>low: Threshold for a low range.</code></li><li><code>high: Threshold for a high range.</code></li><li><code>optimum: Preferred value on the scale.</code></li><li><code>show-value: Display the current value beside the meter.</code></li></ul>
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-meter example 1">
+            <template class="preview-template"><ui-meter label="Disk usage" value="68" max="100"></ui-meter></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-meter label=&quot;Disk usage&quot; value=&quot;68&quot; max=&quot;100&quot;&gt;&lt;/ui-meter&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-meter example 2">
+            <template class="preview-template"><ui-meter label="Battery" value="18" max="100" low="20" high="80" optimum="100" show-value></ui-meter></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-meter label=&quot;Battery&quot; value=&quot;18&quot; max=&quot;100&quot; low=&quot;20&quot; high=&quot;80&quot; optimum=&quot;100&quot; show-value&gt;&lt;/ui-meter&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-modal" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-modal&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-modal" aria-label="Link to ui-modal">#</a>
+        </header>
+        <p class="description">Dialog overlay with promise-based show and close methods.</p>
+        <h3>Attributes</h3><ul><li><code>open: Open or close the dialog.</code></li><li><code>heading: Dialog heading.</code></li><li><code>size: Dialog size.</code></li><li><code>dismissible: Allow Escape and backdrop dismissal.</code></li><li><code>modal: Use modal dialog presentation unless set to false.</code></li></ul>
+
+        <h3>Public methods</h3><ul><li><code>show()</code> — Open the dialog and return a promise resolved with the close result.</li><li><code>close(result, reason)</code> — Close the dialog, resolving its show promise with the result.</li><li><code>hide(result, reason)</code> — Close the dialog; alias for close().</li><li><code>toggle()</code> — Open or close the dialog.</li></ul>
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-modal example 1">
+            <template class="preview-template"><ui-modal id="confirm" heading="Confirm">Continue?</ui-modal></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-modal id=&quot;confirm&quot; heading=&quot;Confirm&quot;&gt;Continue?&lt;/ui-modal&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-modal example 2">
+            <template class="preview-template"><ui-modal id="info" heading="Information" size="sm"><p>Details</p></ui-modal></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-modal id=&quot;info&quot; heading=&quot;Information&quot; size=&quot;sm&quot;&gt;&lt;p&gt;Details&lt;/p&gt;&lt;/ui-modal&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-nav" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-nav&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-nav" aria-label="Link to ui-nav">#</a>
+        </header>
+        <p class="description">Navigation list container.</p>
+
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-nav example 1">
+            <template class="preview-template"><ui-nav><ui-nav-item href="/">Home</ui-nav-item></ui-nav></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-nav&gt;&lt;ui-nav-item href=&quot;/&quot;&gt;Home&lt;/ui-nav-item&gt;&lt;/ui-nav&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-nav example 2">
+            <template class="preview-template"><ui-nav><ui-nav-section>Projects</ui-nav-section><ui-nav-item href="/projects">All projects</ui-nav-item></ui-nav></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-nav&gt;&lt;ui-nav-section&gt;Projects&lt;/ui-nav-section&gt;&lt;ui-nav-item href=&quot;/projects&quot;&gt;All projects&lt;/ui-nav-item&gt;&lt;/ui-nav&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-nav-item" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-nav-item&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-nav-item" aria-label="Link to ui-nav-item">#</a>
+        </header>
+        <p class="description">Navigation link with optional icon and active matching.</p>
+        <h3>Attributes</h3><ul><li><code>href: Link target.</code></li><li><code>icon: Font Awesome icon name shown beside the link label; the label fades and the icon centers when the parent shell is collapsed.</code></li><li><code>match: Set to exact or prefix to match the current path.</code></li></ul>
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-nav-item example 1">
+            <template class="preview-template"><ui-nav><ui-nav-item href="/" icon="house">Home</ui-nav-item></ui-nav></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-nav&gt;&lt;ui-nav-item href=&quot;/&quot; icon=&quot;house&quot;&gt;Home&lt;/ui-nav-item&gt;&lt;/ui-nav&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-nav-item example 2">
+            <template class="preview-template"><ui-shell collapsed><ui-sidebar><ui-sidebar-body><ui-nav><ui-nav-item href="/projects" icon="folder">Projects</ui-nav-item></ui-nav></ui-sidebar-body></ui-sidebar><ui-main>Content</ui-main></ui-shell></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-shell collapsed&gt;&lt;ui-sidebar&gt;&lt;ui-sidebar-body&gt;&lt;ui-nav&gt;&lt;ui-nav-item href=&quot;/projects&quot; icon=&quot;folder&quot;&gt;Projects&lt;/ui-nav-item&gt;&lt;/ui-nav&gt;&lt;/ui-sidebar-body&gt;&lt;/ui-sidebar&gt;&lt;ui-main&gt;Content&lt;/ui-main&gt;&lt;/ui-shell&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-nav-section" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-nav-section&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-nav-section" aria-label="Link to ui-nav-section">#</a>
+        </header>
+        <p class="description">Label for a group of navigation items.</p>
+
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-nav-section example 1">
+            <template class="preview-template"><ui-nav><ui-nav-section>Workspace</ui-nav-section><ui-nav-item href="/">Home</ui-nav-item></ui-nav></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-nav&gt;&lt;ui-nav-section&gt;Workspace&lt;/ui-nav-section&gt;&lt;ui-nav-item href=&quot;/&quot;&gt;Home&lt;/ui-nav-item&gt;&lt;/ui-nav&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-nav-section example 2">
+            <template class="preview-template"><ui-nav><ui-nav-section>Settings</ui-nav-section><ui-nav-item href="/settings">Preferences</ui-nav-item></ui-nav></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-nav&gt;&lt;ui-nav-section&gt;Settings&lt;/ui-nav-section&gt;&lt;ui-nav-item href=&quot;/settings&quot;&gt;Preferences&lt;/ui-nav-item&gt;&lt;/ui-nav&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-navbar-link" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-navbar-link&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-navbar-link" aria-label="Link to ui-navbar-link">#</a>
+        </header>
+        <p class="description">Styled link for use in a navigation bar.</p>
+        <h3>Attributes</h3><ul><li><code>href: Link target.</code></li><li><code>data-icon: Icon name.</code></li></ul>
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-navbar-link example 1">
+            <template class="preview-template"><ui-navbar-link href="/">Home</ui-navbar-link></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-navbar-link href=&quot;/&quot;&gt;Home&lt;/ui-navbar-link&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-navbar-link example 2">
+            <template class="preview-template"><ui-navbar-link href="/settings" data-icon="gear">Settings</ui-navbar-link></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-navbar-link href=&quot;/settings&quot; data-icon=&quot;gear&quot;&gt;Settings&lt;/ui-navbar-link&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-option" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-option&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-option" aria-label="Link to ui-option">#</a>
+        </header>
+        <p class="description">Declares an option for a select component.</p>
+        <h3>Attributes</h3><ul><li><code>value: Submitted option value; defaults to its text.</code></li><li><code>disabled: Prevent selecting this option.</code></li><li><code>selected: Mark this option as initially selected.</code></li></ul>
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-option example 1">
+            <template class="preview-template"><ui-select label="Color"><ui-option value="blue">Blue</ui-option></ui-select></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-select label=&quot;Color&quot;&gt;&lt;ui-option value=&quot;blue&quot;&gt;Blue&lt;/ui-option&gt;&lt;/ui-select&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-option example 2">
+            <template class="preview-template"><ui-select label="Color"><ui-option value="gray" disabled>Gray</ui-option></ui-select></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-select label=&quot;Color&quot;&gt;&lt;ui-option value=&quot;gray&quot; disabled&gt;Gray&lt;/ui-option&gt;&lt;/ui-select&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-option-group" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-option-group&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-option-group" aria-label="Link to ui-option-group">#</a>
+        </header>
+        <p class="description">Groups options under a visible label.</p>
+        <h3>Attributes</h3><ul><li><code>label: Group heading.</code></li></ul>
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-option-group example 1">
+            <template class="preview-template"><ui-select label="Letters"><ui-option-group label="A"><ui-option value="a">Alpha</ui-option></ui-option-group></ui-select></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-select label=&quot;Letters&quot;&gt;&lt;ui-option-group label=&quot;A&quot;&gt;&lt;ui-option value=&quot;a&quot;&gt;Alpha&lt;/ui-option&gt;&lt;/ui-option-group&gt;&lt;/ui-select&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-option-group example 2">
+            <template class="preview-template"><ui-select label="Numbers"><ui-option-group label="Digits"><ui-option value="1">One</ui-option></ui-option-group></ui-select></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-select label=&quot;Numbers&quot;&gt;&lt;ui-option-group label=&quot;Digits&quot;&gt;&lt;ui-option value=&quot;1&quot;&gt;One&lt;/ui-option&gt;&lt;/ui-option-group&gt;&lt;/ui-select&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-option-meta" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-option-meta&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-option-meta" aria-label="Link to ui-option-meta">#</a>
+        </header>
+        <p class="description">Adds secondary text to an option; it is excluded from filtering and selected labels.</p>
+
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-option-meta example 1">
+            <template class="preview-template"><ui-option value="nl">Netherlands<ui-option-meta>EU</ui-option-meta></ui-option></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-option value=&quot;nl&quot;&gt;Netherlands&lt;ui-option-meta&gt;EU&lt;/ui-option-meta&gt;&lt;/ui-option&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-option-meta example 2">
+            <template class="preview-template"><ui-option value="us">United States<ui-option-meta>North America</ui-option-meta></ui-option></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-option value=&quot;us&quot;&gt;United States&lt;ui-option-meta&gt;North America&lt;/ui-option-meta&gt;&lt;/ui-option&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-pagination" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-pagination&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-pagination" aria-label="Link to ui-pagination">#</a>
+        </header>
+        <p class="description">Renders page controls for a paginated view.</p>
+        <h3>Attributes</h3><ul><li><code>page: Current page (one-based).</code></li><li><code>pages: Total number of pages.</code></li></ul>
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-pagination example 1">
+            <template class="preview-template"><ui-pagination page="3" pages="12"></ui-pagination></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-pagination page=&quot;3&quot; pages=&quot;12&quot;&gt;&lt;/ui-pagination&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-pagination example 2">
+            <template class="preview-template"><ui-pagination pages="3"></ui-pagination></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-pagination pages=&quot;3&quot;&gt;&lt;/ui-pagination&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-progress" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-progress&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-progress" aria-label="Link to ui-progress">#</a>
+        </header>
+        <p class="description">Shows determinate or indeterminate progress.</p>
+        <h3>Attributes</h3><ul><li><code>value: Current progress value.</code></li><li><code>max: Maximum progress value.</code></li><li><code>indeterminate: Show progress without a known value.</code></li><li><code>size: Progress bar size.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>indeterminate: boolean</code></li><li><code>size: sm, lg</code></li></ul>
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-progress example 1">
+            <template class="preview-template"><ui-progress value="40"></ui-progress></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-progress value=&quot;40&quot;&gt;&lt;/ui-progress&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-progress example 2">
+            <template class="preview-template"><ui-progress indeterminate></ui-progress></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-progress indeterminate&gt;&lt;/ui-progress&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-radio" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-radio&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-radio" aria-label="Link to ui-radio">#</a>
+        </header>
+        <p class="description">Labeled radio button that participates in native same-name radio groups.</p>
+        <h3>Attributes</h3><ul><li><code>name: Radio group name.</code></li><li><code>value: Submitted value when selected.</code></li><li><code>label: Visible label.</code></li><li><code>aria-label: Accessible label when no visible label is provided.</code></li><li><code>checked: Initial and current selected state.</code></li><li><code>required: Require a selection in the radio group.</code></li><li><code>disabled: Disable the radio button.</code></li></ul>
+
+        <h3>Public methods</h3><ul><li><code>checkValidity()</code> — Return whether the underlying radio satisfies its constraints.</li><li><code>reportValidity()</code> — Check constraints and display the browser&#39;s validation message when invalid.</li><li><code>setCustomValidity(message)</code> — Set a custom validation message on the underlying radio.</li><li><code>focus(options)</code> — Focus the underlying radio.</li><li><code>reset()</code> — Restore the checked and value state captured when the element initialized.</li></ul>
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-radio example 1">
+            <template class="preview-template"><ui-radio label="Email" name="contact" value="email"></ui-radio></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-radio label=&quot;Email&quot; name=&quot;contact&quot; value=&quot;email&quot;&gt;&lt;/ui-radio&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-radio example 2">
+            <template class="preview-template"><ui-radio label="Phone" name="contact" value="phone" checked></ui-radio></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-radio label=&quot;Phone&quot; name=&quot;contact&quot; value=&quot;phone&quot; checked&gt;&lt;/ui-radio&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-radio-group" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-radio-group&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-radio-group" aria-label="Link to ui-radio-group">#</a>
+        </header>
+        <p class="description">Groups mutually exclusive radio choices under a shared legend and name.</p>
+        <h3>Attributes</h3><ul><li><code>label: Accessible group legend.</code></li><li><code>name: Shared radio group name.</code></li><li><code>required: Require a choice in the group.</code></li><li><code>disabled: Disable all choices in the group.</code></li></ul>
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-radio-group example 1">
+            <template class="preview-template"><ui-radio-group label="Contact preference" name="contact" required><ui-radio label="Email" value="email"></ui-radio><ui-radio label="Phone" value="phone"></ui-radio></ui-radio-group></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-radio-group label=&quot;Contact preference&quot; name=&quot;contact&quot; required&gt;&lt;ui-radio label=&quot;Email&quot; value=&quot;email&quot;&gt;&lt;/ui-radio&gt;&lt;ui-radio label=&quot;Phone&quot; value=&quot;phone&quot;&gt;&lt;/ui-radio&gt;&lt;/ui-radio-group&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-radio-group example 2">
+            <template class="preview-template"><ui-radio-group label="Plan" name="plan"><ui-radio label="Monthly" value="monthly" checked></ui-radio><ui-radio label="Annual" value="annual"></ui-radio></ui-radio-group></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-radio-group label=&quot;Plan&quot; name=&quot;plan&quot;&gt;&lt;ui-radio label=&quot;Monthly&quot; value=&quot;monthly&quot; checked&gt;&lt;/ui-radio&gt;&lt;ui-radio label=&quot;Annual&quot; value=&quot;annual&quot;&gt;&lt;/ui-radio&gt;&lt;/ui-radio-group&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-rating" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-rating&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-rating" aria-label="Link to ui-rating">#</a>
+        </header>
+        <p class="description">Selects a numeric rating using an accessible native radio group.</p>
+        <h3>Attributes</h3><ul><li><code>label: Accessible rating group label.</code></li><li><code>name: Form field name.</code></li><li><code>value: Selected rating.</code></li><li><code>max: Number of rating choices, from 1 to 10.</code></li><li><code>required: Require a rating.</code></li><li><code>disabled: Disable rating changes.</code></li></ul>
+
+        <h3>Public methods</h3><ul><li><code>checkValidity()</code> — Return whether the rating satisfies its constraints.</li><li><code>reportValidity()</code> — Check constraints and display the browser&#39;s validation message when invalid.</li><li><code>setCustomValidity(message)</code> — Set a custom validation message on the rating control.</li><li><code>focus(options)</code> — Focus the underlying rating control.</li><li><code>reset()</code> — Restore the value captured when the element initialized.</li></ul>
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-rating example 1">
+            <template class="preview-template"><ui-rating label="Product rating" name="rating"></ui-rating></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-rating label=&quot;Product rating&quot; name=&quot;rating&quot;&gt;&lt;/ui-rating&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-rating example 2">
+            <template class="preview-template"><ui-rating label="Accessibility" name="accessibility" value="4" max="5" required></ui-rating></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-rating label=&quot;Accessibility&quot; name=&quot;accessibility&quot; value=&quot;4&quot; max=&quot;5&quot; required&gt;&lt;/ui-rating&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-select" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-select&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-select" aria-label="Link to ui-select">#</a>
+        </header>
+        <p class="description">Searchable (combobox), native, or inline select.<br>Value is order-independent with respect to `options`.<br><br>Combobox mode renders: label &gt; p + div.ui-select-search &gt; input + hidden input + div[popover].ui-select__options<br>The list is a manual popover (top layer), so it is never clipped by modals/overflow containers.</p>
+        <h3>Attributes</h3><ul><li><code>mode: Select mode: combobox (default), native, or inline.</code></li><li><code>value: Selected option value.</code></li><li><code>name: Form field name.</code></li><li><code>label: Visible label.</code></li><li><code>placeholder: Input or native select placeholder.</code></li><li><code>empty-text: Text shown when there are no matching options.</code></li><li><code>inline: Keep the option list visible.</code></li><li><code>numbered: Show option numbering.</code></li><li><code>hotkeys: Enable digit-key option selection.</code></li><li><code>filter-text: Current search query.</code></li><li><code>multiple: Reserved; multiple selection is not supported.</code></li><li><code>required: Require a selected option.</code></li><li><code>readonly: Prevent editing the selection.</code></li><li><code>disabled: Disable the control.</code></li><li><code>primary: Emphasize the label.</code></li></ul>
+
+        <h3>Public methods</h3><ul><li><code>checkValidity()</code> — Return whether the underlying select control satisfies its constraints.</li><li><code>reportValidity()</code> — Check constraints and display the browser&#39;s validation message when invalid.</li><li><code>setCustomValidity(message)</code> — Set a custom validation message on the underlying control.</li><li><code>focus(options)</code> — Focus the underlying select control.</li><li><code>reset()</code> — Restore the value captured when the element initialized.</li><li><code>addOption(option, index)</code> — Insert an option at the given index.</li><li><code>addOptions(options)</code> — Append options from an array.</li><li><code>removeOption(value)</code> — Remove the option with the matching value.</li><li><code>updateOption(value, patch)</code> — Update the matching option with the supplied fields.</li><li><code>clearOptions()</code> — Remove all configured options.</li><li><code>getOption(value)</code> — Return the configured option with the matching value, if any.</li><li><code>clear()</code> — Clear the current selection and search query.</li></ul>
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-select example 1">
+            <template class="preview-template"><ui-select label="Country" name="country"><ui-option value="nl">Netherlands</ui-option><ui-option value="be">Belgium</ui-option></ui-select></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-select label=&quot;Country&quot; name=&quot;country&quot;&gt;&lt;ui-option value=&quot;nl&quot;&gt;Netherlands&lt;/ui-option&gt;&lt;ui-option value=&quot;be&quot;&gt;Belgium&lt;/ui-option&gt;&lt;/ui-select&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-select example 2">
+            <template class="preview-template"><ui-select label="Status" mode="native" value="open"><ui-option value="open">Open</ui-option><ui-option value="closed">Closed</ui-option></ui-select></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-select label=&quot;Status&quot; mode=&quot;native&quot; value=&quot;open&quot;&gt;&lt;ui-option value=&quot;open&quot;&gt;Open&lt;/ui-option&gt;&lt;ui-option value=&quot;closed&quot;&gt;Closed&lt;/ui-option&gt;&lt;/ui-select&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-shell" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-shell&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-shell" aria-label="Link to ui-shell">#</a>
+        </header>
+        <p class="description">Application layout with top bar, sidebar, and page content.</p>
+        <h3>Attributes</h3><ul><li><code>collapsed: Collapse the sidebar.</code></li><li><code>persist: Remember the collapsed state in local storage.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>collapsed: boolean</code></li></ul>
+        <h3>Public methods</h3><ul><li><code>toggle()</code> — Toggle the sidebar&#39;s collapsed state.</li><li><code>openSidebar()</code> — Expand the sidebar.</li><li><code>closeSidebar()</code> — Collapse the sidebar.</li></ul>
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-shell example 1">
+            <template class="preview-template"><ui-shell><ui-topbar>App</ui-topbar><ui-sidebar>Menu</ui-sidebar><ui-main>Content</ui-main></ui-shell></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-shell&gt;&lt;ui-topbar&gt;App&lt;/ui-topbar&gt;&lt;ui-sidebar&gt;Menu&lt;/ui-sidebar&gt;&lt;ui-main&gt;Content&lt;/ui-main&gt;&lt;/ui-shell&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-shell example 2">
+            <template class="preview-template"><ui-shell collapsed><ui-sidebar>Menu</ui-sidebar><ui-main>Content</ui-main></ui-shell></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-shell collapsed&gt;&lt;ui-sidebar&gt;Menu&lt;/ui-sidebar&gt;&lt;ui-main&gt;Content&lt;/ui-main&gt;&lt;/ui-shell&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-shell example 3">
+            <template class="preview-template"><ui-shell>
+  <ui-topbar>
+    <ui-topbar-left><strong>Northstar</strong></ui-topbar-left>
+    <ui-topbar-middle><ui-input type="search" label="Search" placeholder="Search projects"></ui-input></ui-topbar-middle>
+    <ui-topbar-right><ui-button>New project</ui-button></ui-topbar-right>
+  </ui-topbar>
+  <ui-sidebar>
+    <ui-sidebar-header><ui-icon name="layer-group"></ui-icon><span class="ui-sidebar__brand-name">Northstar</span></ui-sidebar-header>
+    <ui-sidebar-body>
+      <ui-nav>
+        <ui-nav-section>Workspace</ui-nav-section>
+        <ui-nav-item href="/overview" icon="house" match="exact">Overview</ui-nav-item>
+        <ui-nav-item href="/projects" icon="folder" match="prefix">Projects</ui-nav-item>
+        <ui-nav-item href="/settings" icon="gear">Settings</ui-nav-item>
+      </ui-nav>
+    </ui-sidebar-body>
+  </ui-sidebar>
+  <ui-main>
+    <ui-container>
+      <ui-stack gap="lg">
+        <header><h1>Overview</h1><p>Your workspace at a glance.</p></header>
+        <ui-stat-group label="Workspace metrics" cols="3">
+          <ui-stat label="Active users" value="1,284" change="+12%" trend="up"></ui-stat>
+          <ui-stat label="Open projects" value="24"></ui-stat>
+          <ui-stat label="Availability" value="99.9%"></ui-stat>
+        </ui-stat-group>
+        <ui-card><ui-card-header>Recent activity</ui-card-header><ui-card-body><p>Activity content goes here.</p></ui-card-body></ui-card>
+      </ui-stack>
+    </ui-container>
+  </ui-main>
+</ui-shell></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-shell&gt;
+  &lt;ui-topbar&gt;
+    &lt;ui-topbar-left&gt;&lt;strong&gt;Northstar&lt;/strong&gt;&lt;/ui-topbar-left&gt;
+    &lt;ui-topbar-middle&gt;&lt;ui-input type=&quot;search&quot; label=&quot;Search&quot; placeholder=&quot;Search projects&quot;&gt;&lt;/ui-input&gt;&lt;/ui-topbar-middle&gt;
+    &lt;ui-topbar-right&gt;&lt;ui-button&gt;New project&lt;/ui-button&gt;&lt;/ui-topbar-right&gt;
+  &lt;/ui-topbar&gt;
+  &lt;ui-sidebar&gt;
+    &lt;ui-sidebar-header&gt;&lt;ui-icon name=&quot;layer-group&quot;&gt;&lt;/ui-icon&gt;&lt;span class=&quot;ui-sidebar__brand-name&quot;&gt;Northstar&lt;/span&gt;&lt;/ui-sidebar-header&gt;
+    &lt;ui-sidebar-body&gt;
+      &lt;ui-nav&gt;
+        &lt;ui-nav-section&gt;Workspace&lt;/ui-nav-section&gt;
+        &lt;ui-nav-item href=&quot;/overview&quot; icon=&quot;house&quot; match=&quot;exact&quot;&gt;Overview&lt;/ui-nav-item&gt;
+        &lt;ui-nav-item href=&quot;/projects&quot; icon=&quot;folder&quot; match=&quot;prefix&quot;&gt;Projects&lt;/ui-nav-item&gt;
+        &lt;ui-nav-item href=&quot;/settings&quot; icon=&quot;gear&quot;&gt;Settings&lt;/ui-nav-item&gt;
+      &lt;/ui-nav&gt;
+    &lt;/ui-sidebar-body&gt;
+  &lt;/ui-sidebar&gt;
+  &lt;ui-main&gt;
+    &lt;ui-container&gt;
+      &lt;ui-stack gap=&quot;lg&quot;&gt;
+        &lt;header&gt;&lt;h1&gt;Overview&lt;/h1&gt;&lt;p&gt;Your workspace at a glance.&lt;/p&gt;&lt;/header&gt;
+        &lt;ui-stat-group label=&quot;Workspace metrics&quot; cols=&quot;3&quot;&gt;
+          &lt;ui-stat label=&quot;Active users&quot; value=&quot;1,284&quot; change=&quot;+12%&quot; trend=&quot;up&quot;&gt;&lt;/ui-stat&gt;
+          &lt;ui-stat label=&quot;Open projects&quot; value=&quot;24&quot;&gt;&lt;/ui-stat&gt;
+          &lt;ui-stat label=&quot;Availability&quot; value=&quot;99.9%&quot;&gt;&lt;/ui-stat&gt;
+        &lt;/ui-stat-group&gt;
+        &lt;ui-card&gt;&lt;ui-card-header&gt;Recent activity&lt;/ui-card-header&gt;&lt;ui-card-body&gt;&lt;p&gt;Activity content goes here.&lt;/p&gt;&lt;/ui-card-body&gt;&lt;/ui-card&gt;
+      &lt;/ui-stack&gt;
+    &lt;/ui-container&gt;
+  &lt;/ui-main&gt;
+&lt;/ui-shell&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-sidebar" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-sidebar&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-sidebar" aria-label="Link to ui-sidebar">#</a>
+        </header>
+        <p class="description">Sidebar container in an application shell.</p>
+
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-sidebar example 1">
+            <template class="preview-template"><ui-shell><ui-sidebar>Navigation</ui-sidebar></ui-shell></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-shell&gt;&lt;ui-sidebar&gt;Navigation&lt;/ui-sidebar&gt;&lt;/ui-shell&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-sidebar example 2">
+            <template class="preview-template"><ui-sidebar><ui-sidebar-header>Menu</ui-sidebar-header><ui-sidebar-body>Links</ui-sidebar-body></ui-sidebar></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-sidebar&gt;&lt;ui-sidebar-header&gt;Menu&lt;/ui-sidebar-header&gt;&lt;ui-sidebar-body&gt;Links&lt;/ui-sidebar-body&gt;&lt;/ui-sidebar&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-sidebar-body" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-sidebar-body&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-sidebar-body" aria-label="Link to ui-sidebar-body">#</a>
+        </header>
+        <p class="description">Main content section of a sidebar.</p>
+
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-sidebar-body example 1">
+            <template class="preview-template"><ui-sidebar><ui-sidebar-body><ui-nav>Links</ui-nav></ui-sidebar-body></ui-sidebar></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-sidebar&gt;&lt;ui-sidebar-body&gt;&lt;ui-nav&gt;Links&lt;/ui-nav&gt;&lt;/ui-sidebar-body&gt;&lt;/ui-sidebar&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-sidebar-body example 2">
+            <template class="preview-template"><ui-sidebar><ui-sidebar-body>Scrollable navigation</ui-sidebar-body></ui-sidebar></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-sidebar&gt;&lt;ui-sidebar-body&gt;Scrollable navigation&lt;/ui-sidebar-body&gt;&lt;/ui-sidebar&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-sidebar-footer" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-sidebar-footer&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-sidebar-footer" aria-label="Link to ui-sidebar-footer">#</a>
+        </header>
+        <p class="description">Footer section of a sidebar.</p>
+
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-sidebar-footer example 1">
+            <template class="preview-template"><ui-sidebar><ui-sidebar-footer>Account</ui-sidebar-footer></ui-sidebar></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-sidebar&gt;&lt;ui-sidebar-footer&gt;Account&lt;/ui-sidebar-footer&gt;&lt;/ui-sidebar&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-sidebar-footer example 2">
+            <template class="preview-template"><ui-sidebar><ui-sidebar-footer><ui-button>Sign out</ui-button></ui-sidebar-footer></ui-sidebar></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-sidebar&gt;&lt;ui-sidebar-footer&gt;&lt;ui-button&gt;Sign out&lt;/ui-button&gt;&lt;/ui-sidebar-footer&gt;&lt;/ui-sidebar&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-sidebar-header" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-sidebar-header&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-sidebar-header" aria-label="Link to ui-sidebar-header">#</a>
+        </header>
+        <p class="description">Header section of a sidebar.</p>
+
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-sidebar-header example 1">
+            <template class="preview-template"><ui-sidebar><ui-sidebar-header>Navigation</ui-sidebar-header></ui-sidebar></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-sidebar&gt;&lt;ui-sidebar-header&gt;Navigation&lt;/ui-sidebar-header&gt;&lt;/ui-sidebar&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-sidebar-header example 2">
+            <template class="preview-template"><ui-sidebar><ui-sidebar-header>Workspace</ui-sidebar-header></ui-sidebar></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-sidebar&gt;&lt;ui-sidebar-header&gt;Workspace&lt;/ui-sidebar-header&gt;&lt;/ui-sidebar&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-skeleton" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-skeleton&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-skeleton" aria-label="Link to ui-skeleton">#</a>
+        </header>
+        <p class="description">Displays a loading placeholder.</p>
+        <h3>Attributes</h3><ul><li><code>width: Placeholder width.</code></li><li><code>height: Placeholder height.</code></li><li><code>circle: Render a circular placeholder.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>circle: boolean</code></li></ul>
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-skeleton example 1">
+            <template class="preview-template"><ui-skeleton width="12rem"></ui-skeleton></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-skeleton width=&quot;12rem&quot;&gt;&lt;/ui-skeleton&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-skeleton example 2">
+            <template class="preview-template"><ui-skeleton circle width="3rem" height="3rem"></ui-skeleton></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-skeleton circle width=&quot;3rem&quot; height=&quot;3rem&quot;&gt;&lt;/ui-skeleton&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-spinner" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-spinner&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-spinner" aria-label="Link to ui-spinner">#</a>
+        </header>
+        <p class="description">Indicates that an operation is loading.</p>
+        <h3>Attributes</h3><ul><li><code>size: Spinner size.</code></li><li><code>inverse: Use a light spinner on dark surfaces.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>size: sm, md, lg</code></li><li><code>inverse: boolean</code></li></ul>
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-spinner example 1">
+            <template class="preview-template"><ui-spinner></ui-spinner></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-spinner&gt;&lt;/ui-spinner&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-spinner example 2">
+            <template class="preview-template"><ui-spinner size="lg" inverse></ui-spinner></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-spinner size=&quot;lg&quot; inverse&gt;&lt;/ui-spinner&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-split-pane" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-split-pane&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-split-pane" aria-label="Link to ui-split-pane">#</a>
+        </header>
+        <p class="description">Provides two resizable content panes.</p>
+        <h3>Attributes</h3><ul><li><code>value: Initial split percentage for the first pane.</code></li><li><code>vertical: Stack panes vertically.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>vertical: boolean</code></li></ul>
+        <h3>Public methods</h3><ul><li><code>get()</code> — Return the current split percentage.</li><li><code>set(percent, emit)</code> — Set the first pane percentage, clamped from 10 to 90; pass true to emit ui-resize.</li><li><code>reset()</code> — Restore the initial split percentage and emit ui-resize.</li></ul>
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-split-pane example 1">
+            <template class="preview-template"><ui-split-pane><div>Left</div><div>Right</div></ui-split-pane></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-split-pane&gt;&lt;div&gt;Left&lt;/div&gt;&lt;div&gt;Right&lt;/div&gt;&lt;/ui-split-pane&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-split-pane example 2">
+            <template class="preview-template"><ui-split-pane vertical value="30"><div>Top</div><div>Bottom</div></ui-split-pane></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-split-pane vertical value=&quot;30&quot;&gt;&lt;div&gt;Top&lt;/div&gt;&lt;div&gt;Bottom&lt;/div&gt;&lt;/ui-split-pane&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-stack" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-stack&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-stack" aria-label="Link to ui-stack">#</a>
+        </header>
+        <p class="description">Arranges children vertically with a configurable gap.</p>
+        <h3>Attributes</h3><ul><li><code>gap: Spacing preset.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>gap: xs, sm, lg, xl</code></li></ul>
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-stack example 1">
+            <template class="preview-template"><ui-stack><p>First</p><p>Second</p></ui-stack></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-stack&gt;&lt;p&gt;First&lt;/p&gt;&lt;p&gt;Second&lt;/p&gt;&lt;/ui-stack&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-stack example 2">
+            <template class="preview-template"><ui-stack gap="lg"><p>Separated</p><p>Items</p></ui-stack></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-stack gap=&quot;lg&quot;&gt;&lt;p&gt;Separated&lt;/p&gt;&lt;p&gt;Items&lt;/p&gt;&lt;/ui-stack&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-stat" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-stat&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-stat" aria-label="Link to ui-stat">#</a>
+        </header>
+        <p class="description">Presents a labeled metric with optional units, a trend, and supporting text.</p>
+        <h3>Attributes</h3><ul><li><code>label: Metric name.</code></li><li><code>value: Main metric value.</code></li><li><code>prefix: Text displayed before the value.</code></li><li><code>suffix: Text displayed after the value.</code></li><li><code>change: Supporting change text.</code></li><li><code>trend: Direction used to color the change text (up, down, neutral).</code></li><li><code>detail: Secondary context shown below the metric.</code></li><li><code>size: Metric value size.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>size: sm, lg</code></li><li><code>trend: up, down, neutral</code></li></ul>
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-stat example 1">
+            <template class="preview-template"><ui-stat label="Active users" value="1,284" change="+12% this month" trend="up"></ui-stat></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-stat label=&quot;Active users&quot; value=&quot;1,284&quot; change=&quot;+12% this month&quot; trend=&quot;up&quot;&gt;&lt;/ui-stat&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-stat example 2">
+            <template class="preview-template"><ui-stat label="Open issues" value="24" change="3 fewer this week" trend="down"></ui-stat></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-stat label=&quot;Open issues&quot; value=&quot;24&quot; change=&quot;3 fewer this week&quot; trend=&quot;down&quot;&gt;&lt;/ui-stat&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-stat example 3">
+            <template class="preview-template"><ui-stat label="Monthly revenue" prefix="$" value="48,250" suffix="USD" detail="Compared with last month" size="lg"></ui-stat></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-stat label=&quot;Monthly revenue&quot; prefix=&quot;$&quot; value=&quot;48,250&quot; suffix=&quot;USD&quot; detail=&quot;Compared with last month&quot; size=&quot;lg&quot;&gt;&lt;/ui-stat&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-stat-group" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-stat-group&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-stat-group" aria-label="Link to ui-stat-group">#</a>
+        </header>
+        <p class="description">Lays out related statistics as a responsive, labeled group.</p>
+        <h3>Attributes</h3><ul><li><code>label: Accessible name and optional visible heading.</code></li><li><code>description: Supporting text below the group label.</code></li><li><code>cols: Preferred number of columns from 1 to 4.</code></li><li><code>bordered: Give each metric its own border.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>cols: 1, 2, 3, 4</code></li><li><code>bordered: boolean</code></li></ul>
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-stat-group example 1">
+            <template class="preview-template"><ui-stat-group label="Workspace overview" cols="3"><ui-stat label="Active users" value="128"></ui-stat><ui-stat label="Projects" value="24"></ui-stat><ui-stat label="Availability" value="99.9%"></ui-stat></ui-stat-group></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-stat-group label=&quot;Workspace overview&quot; cols=&quot;3&quot;&gt;&lt;ui-stat label=&quot;Active users&quot; value=&quot;128&quot;&gt;&lt;/ui-stat&gt;&lt;ui-stat label=&quot;Projects&quot; value=&quot;24&quot;&gt;&lt;/ui-stat&gt;&lt;ui-stat label=&quot;Availability&quot; value=&quot;99.9%&quot;&gt;&lt;/ui-stat&gt;&lt;/ui-stat-group&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-stat-group example 2">
+            <template class="preview-template"><ui-stat-group label="Quarterly results" description="Compared with the previous quarter" cols="2" bordered><ui-stat label="Revenue" prefix="$" value="48,250" trend="up" change="+12%"></ui-stat><ui-stat label="Expenses" prefix="$" value="21,600" trend="down" change="−4%"></ui-stat></ui-stat-group></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-stat-group label=&quot;Quarterly results&quot; description=&quot;Compared with the previous quarter&quot; cols=&quot;2&quot; bordered&gt;&lt;ui-stat label=&quot;Revenue&quot; prefix=&quot;$&quot; value=&quot;48,250&quot; trend=&quot;up&quot; change=&quot;+12%&quot;&gt;&lt;/ui-stat&gt;&lt;ui-stat label=&quot;Expenses&quot; prefix=&quot;$&quot; value=&quot;21,600&quot; trend=&quot;down&quot; change=&quot;−4%&quot;&gt;&lt;/ui-stat&gt;&lt;/ui-stat-group&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-stat-sparkline" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-stat-sparkline&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-stat-sparkline" aria-label="Link to ui-stat-sparkline">#</a>
+        </header>
+        <p class="description">Renders a compact accessible trend line from numeric values.</p>
+        <h3>Attributes</h3><ul><li><code>label: Accessible description of the trend.</code></li><li><code>values: Comma-separated numeric values.</code></li><li><code>variant: Line color treatment.</code></li><li><code>fill: Fill the area below the line.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>variant: primary, success, warning, danger</code></li><li><code>fill: boolean</code></li></ul>
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-stat-sparkline example 1">
+            <template class="preview-template"><ui-stat-sparkline label="Weekly visitors" values="12,18,14,24,22,31,38"></ui-stat-sparkline></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-stat-sparkline label=&quot;Weekly visitors&quot; values=&quot;12,18,14,24,22,31,38&quot;&gt;&lt;/ui-stat-sparkline&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-stat-sparkline example 2">
+            <template class="preview-template"><ui-stat-sparkline label="Weekly signups" values="42,38,34,29,25,20,16" variant="danger" fill></ui-stat-sparkline></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-stat-sparkline label=&quot;Weekly signups&quot; values=&quot;42,38,34,29,25,20,16&quot; variant=&quot;danger&quot; fill&gt;&lt;/ui-stat-sparkline&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-switch" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-switch&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-switch" aria-label="Link to ui-switch">#</a>
+        </header>
+        <p class="description">Toggle switch backed by a native checkbox.</p>
+        <h3>Attributes</h3><ul><li><code>checked: Initial and current checked state.</code></li><li><code>name: Form field name.</code></li><li><code>value: Submitted value when switched on.</code></li><li><code>label: Visible label.</code></li><li><code>required: Mark the field as required.</code></li><li><code>readonly: Make the field read-only.</code></li><li><code>disabled: Disable the switch.</code></li><li><code>primary: Emphasize the label.</code></li></ul>
+
+        <h3>Public methods</h3><ul><li><code>checkValidity()</code> — Return whether the underlying checkbox satisfies its constraints.</li><li><code>reportValidity()</code> — Check constraints and display the browser&#39;s validation message when invalid.</li><li><code>setCustomValidity(message)</code> — Set a custom validation message on the underlying checkbox.</li><li><code>focus(options)</code> — Focus the underlying checkbox.</li><li><code>toggle()</code> — Toggle the checked state.</li><li><code>reset()</code> — Restore the checked state captured when the element initialized.</li></ul>
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-switch example 1">
+            <template class="preview-template"><ui-switch label="Notifications" name="notifications"></ui-switch></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-switch label=&quot;Notifications&quot; name=&quot;notifications&quot;&gt;&lt;/ui-switch&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-switch example 2">
+            <template class="preview-template"><ui-switch label="Enabled" checked value="yes"></ui-switch></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-switch label=&quot;Enabled&quot; checked value=&quot;yes&quot;&gt;&lt;/ui-switch&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-tab" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-tab&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-tab" aria-label="Link to ui-tab">#</a>
+        </header>
+        <p class="description">Tab trigger used inside ui-tabs.</p>
+        <h3>Attributes</h3><ul><li><code>value: Value matched to a tab panel.</code></li><li><code>disabled: Prevent selecting this tab.</code></li></ul>
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-tab example 1">
+            <template class="preview-template"><ui-tabs><ui-tab value="overview">Overview</ui-tab><ui-tab-panel value="overview">Overview content</ui-tab-panel></ui-tabs></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-tabs&gt;&lt;ui-tab value=&quot;overview&quot;&gt;Overview&lt;/ui-tab&gt;&lt;ui-tab-panel value=&quot;overview&quot;&gt;Overview content&lt;/ui-tab-panel&gt;&lt;/ui-tabs&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-tab example 2">
+            <template class="preview-template"><ui-tabs><ui-tab value="settings" disabled>Settings</ui-tab></ui-tabs></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-tabs&gt;&lt;ui-tab value=&quot;settings&quot; disabled&gt;Settings&lt;/ui-tab&gt;&lt;/ui-tabs&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-tab-panel" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-tab-panel&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-tab-panel" aria-label="Link to ui-tab-panel">#</a>
+        </header>
+        <p class="description">Content panel matched to a ui-tab by value.</p>
+        <h3>Attributes</h3><ul><li><code>value: Value of its matching ui-tab.</code></li></ul>
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-tab-panel example 1">
+            <template class="preview-template"><ui-tabs><ui-tab value="one">One</ui-tab><ui-tab-panel value="one">First panel</ui-tab-panel></ui-tabs></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-tabs&gt;&lt;ui-tab value=&quot;one&quot;&gt;One&lt;/ui-tab&gt;&lt;ui-tab-panel value=&quot;one&quot;&gt;First panel&lt;/ui-tab-panel&gt;&lt;/ui-tabs&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-tab-panel example 2">
+            <template class="preview-template"><ui-tabs><ui-tab value="two">Two</ui-tab><ui-tab-panel value="two"><p>Rich content</p></ui-tab-panel></ui-tabs></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-tabs&gt;&lt;ui-tab value=&quot;two&quot;&gt;Two&lt;/ui-tab&gt;&lt;ui-tab-panel value=&quot;two&quot;&gt;&lt;p&gt;Rich content&lt;/p&gt;&lt;/ui-tab-panel&gt;&lt;/ui-tabs&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-table" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-table&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-table" aria-label="Link to ui-table">#</a>
+        </header>
+        <p class="description">Adds visual styling to a native table.</p>
+        <h3>Attributes</h3><ul><li><code>striped: Add alternating row backgrounds.</code></li><li><code>bordered: Add cell borders.</code></li><li><code>size: Table size.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>striped: boolean</code></li><li><code>bordered: boolean</code></li><li><code>size: sm</code></li></ul>
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-table example 1">
+            <template class="preview-template"><ui-table striped><table><tr><th>Name</th></tr><tr><td>Ada</td></tr></table></ui-table></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-table striped&gt;&lt;table&gt;&lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Ada&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/ui-table&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-table example 2">
+            <template class="preview-template"><ui-table bordered size="sm"><table><tr><td>Compact</td></tr></table></ui-table></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-table bordered size=&quot;sm&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td&gt;Compact&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/ui-table&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-table-wrapper" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-table-wrapper&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-table-wrapper" aria-label="Link to ui-table-wrapper">#</a>
+        </header>
+        <p class="description">Enables horizontal scrolling around a table.</p>
+
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-table-wrapper example 1">
+            <template class="preview-template"><ui-table-wrapper><ui-table><table><tr><td>Wide table</td></tr></table></ui-table></ui-table-wrapper></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-table-wrapper&gt;&lt;ui-table&gt;&lt;table&gt;&lt;tr&gt;&lt;td&gt;Wide table&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/ui-table&gt;&lt;/ui-table-wrapper&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-table-wrapper example 2">
+            <template class="preview-template"><ui-table-wrapper><table><tr><td>Scrollable content</td></tr></table></ui-table-wrapper></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-table-wrapper&gt;&lt;table&gt;&lt;tr&gt;&lt;td&gt;Scrollable content&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/ui-table-wrapper&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-tabs" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-tabs&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-tabs" aria-label="Link to ui-tabs">#</a>
+        </header>
+        <p class="description">Coordinates tab selection, keyboard navigation, and matching panels.</p>
+        <h3>Attributes</h3><ul><li><code>value: Currently selected tab value.</code></li></ul>
+
+        <h3>Public methods</h3><ul><li><code>select(value, options)</code> — Select an enabled tab by value; set options.emit to true to emit ui-change.</li></ul>
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-tabs example 1">
+            <template class="preview-template"><ui-tabs value="overview"><ui-tab value="overview">Overview</ui-tab><ui-tab value="history">History</ui-tab><ui-tab-panel value="overview">Overview</ui-tab-panel><ui-tab-panel value="history">History</ui-tab-panel></ui-tabs></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-tabs value=&quot;overview&quot;&gt;&lt;ui-tab value=&quot;overview&quot;&gt;Overview&lt;/ui-tab&gt;&lt;ui-tab value=&quot;history&quot;&gt;History&lt;/ui-tab&gt;&lt;ui-tab-panel value=&quot;overview&quot;&gt;Overview&lt;/ui-tab-panel&gt;&lt;ui-tab-panel value=&quot;history&quot;&gt;History&lt;/ui-tab-panel&gt;&lt;/ui-tabs&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-tabs example 2">
+            <template class="preview-template"><ui-tabs><ui-tab value="one">One</ui-tab><ui-tab-panel value="one">First panel</ui-tab-panel></ui-tabs></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-tabs&gt;&lt;ui-tab value=&quot;one&quot;&gt;One&lt;/ui-tab&gt;&lt;ui-tab-panel value=&quot;one&quot;&gt;First panel&lt;/ui-tab-panel&gt;&lt;/ui-tabs&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-textarea" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-textarea&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-textarea" aria-label="Link to ui-textarea">#</a>
+        </header>
+        <p class="description">Labeled multi-line text input with optional auto-sizing.</p>
+        <h3>Attributes</h3><ul><li><code>name: Form field name.</code></li><li><code>value: Current text.</code></li><li><code>label: Visible label.</code></li><li><code>rows: Visible row count.</code></li><li><code>placeholder: Placeholder text.</code></li><li><code>maxlength: Maximum character count.</code></li><li><code>autosize: Grow to fit content.</code></li><li><code>required: Mark the field as required.</code></li><li><code>readonly: Make the field read-only.</code></li><li><code>disabled: Disable the field.</code></li><li><code>primary: Emphasize the label.</code></li></ul>
+
+        <h3>Public methods</h3><ul><li><code>checkValidity()</code> — Return whether the underlying textarea satisfies its constraints.</li><li><code>reportValidity()</code> — Check constraints and display the browser&#39;s validation message when invalid.</li><li><code>setCustomValidity(message)</code> — Set a custom validation message on the underlying textarea.</li><li><code>focus(options)</code> — Focus the underlying textarea.</li><li><code>select()</code> — Select the textarea&#39;s text.</li><li><code>reset()</code> — Restore the value captured when the element initialized.</li></ul>
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-textarea example 1">
+            <template class="preview-template"><ui-textarea label="Notes" name="notes" rows="4"></ui-textarea></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-textarea label=&quot;Notes&quot; name=&quot;notes&quot; rows=&quot;4&quot;&gt;&lt;/ui-textarea&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-textarea example 2">
+            <template class="preview-template"><ui-textarea label="Details" autosize placeholder="Add details"></ui-textarea></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-textarea label=&quot;Details&quot; autosize placeholder=&quot;Add details&quot;&gt;&lt;/ui-textarea&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-theme-toggle" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-theme-toggle&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-theme-toggle" aria-label="Link to ui-theme-toggle">#</a>
+        </header>
+        <p class="description">Cycles between light, dark, and system themes.</p>
+
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-theme-toggle example 1">
+            <template class="preview-template"><ui-theme-toggle></ui-theme-toggle></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-theme-toggle&gt;&lt;/ui-theme-toggle&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-theme-toggle example 2">
+            <template class="preview-template"><ui-cluster><span>Theme</span><ui-theme-toggle></ui-theme-toggle></ui-cluster></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-cluster&gt;&lt;span&gt;Theme&lt;/span&gt;&lt;ui-theme-toggle&gt;&lt;/ui-theme-toggle&gt;&lt;/ui-cluster&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-timeline" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-timeline&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-timeline" aria-label="Link to ui-timeline">#</a>
+        </header>
+        <p class="description">Displays records as a chronological activity history. Records use `date`,<br>`title`, and `description` by default; load with `load(items)`, append<br>incoming records with `push(...items)`, or assign `items`. `renderItem` can<br>customize content.</p>
+        <h3>Attributes</h3><ul><li><code>date-key: Record property containing the event date.</code></li><li><code>empty-text: Message shown when there are no events.</code></li><li><code>newest-first: Show the newest event first.</code></li><li><code>horizontal: Lay out events from left to right.</code></li></ul>
+        <h3>Modifiers</h3><ul><li><code>newest-first: boolean</code></li><li><code>horizontal: boolean</code></li></ul>
+        <h3>Public methods</h3><ul><li><code>load(items)</code> — Replace all records and emit ui-data-load.</li><li><code>push(...items)</code> — Append records, emit ui-data-update, and return the new item count.</li></ul>
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-timeline example 1">
+            <template class="preview-template"><ui-timeline id="activity"></ui-timeline><script>activity.load([{date: "2025-01-01", title: "Created"}])</script></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-timeline id=&quot;activity&quot;&gt;&lt;/ui-timeline&gt;&lt;script&gt;activity.load([{date: &quot;2025-01-01&quot;, title: &quot;Created&quot;}])&lt;/script&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-timeline example 2">
+            <template class="preview-template"><ui-timeline id="activity" newest-first></ui-timeline><script>activity.items = [{date: "2025-01-03", title: "Released", description: "Version 2.0 shipped"}, {date: "2025-01-01", title: "Created", description: "Project started"}]; activity.renderItem = event => event.description</script></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-timeline id=&quot;activity&quot; newest-first&gt;&lt;/ui-timeline&gt;&lt;script&gt;activity.items = [{date: &quot;2025-01-03&quot;, title: &quot;Released&quot;, description: &quot;Version 2.0 shipped&quot;}, {date: &quot;2025-01-01&quot;, title: &quot;Created&quot;, description: &quot;Project started&quot;}]; activity.renderItem = event =&gt; event.description&lt;/script&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-toast-region" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-toast-region&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-toast-region" aria-label="Link to ui-toast-region">#</a>
+        </header>
+        <p class="description">Region that displays and manages toast notifications.</p>
+        <h3>Attributes</h3><ul><li><code>limit: Maximum number of visible toasts.</code></li><li><code>placement: Screen corner for the toast region.</code></li></ul>
+
+        <h3>Public methods</h3><ul><li><code>showToast(message, options)</code> — Display a notification using optional type, duration, and action settings; return its id and dismiss function.</li></ul>
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-toast-region example 1">
+            <template class="preview-template"><ui-toast-region></ui-toast-region></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-toast-region&gt;&lt;/ui-toast-region&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-toast-region example 2">
+            <template class="preview-template"><ui-toast-region limit="2" placement="top-end"></ui-toast-region></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-toast-region limit=&quot;2&quot; placement=&quot;top-end&quot;&gt;&lt;/ui-toast-region&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-tooltip" data-category="component">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Component</span>
+            <h2><code>&lt;ui-tooltip&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-tooltip" aria-label="Link to ui-tooltip">#</a>
+        </header>
+        <p class="description">Shows accessible tooltip content for an anchor element.</p>
+        <h3>Attributes</h3><ul><li><code>for: ID of the anchor element.</code></li><li><code>delay: Delay before showing, in milliseconds.</code></li></ul>
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-tooltip example 1">
+            <template class="preview-template"><ui-button id="help">Help</ui-button><ui-tooltip for="help">More information</ui-tooltip></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-button id=&quot;help&quot;&gt;Help&lt;/ui-button&gt;&lt;ui-tooltip for=&quot;help&quot;&gt;More information&lt;/ui-tooltip&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-tooltip example 2">
+            <template class="preview-template"><ui-button id="instant">Focus me</ui-button><ui-tooltip for="instant" delay="0">Instant help</ui-tooltip></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-button id=&quot;instant&quot;&gt;Focus me&lt;/ui-button&gt;&lt;ui-tooltip for=&quot;instant&quot; delay=&quot;0&quot;&gt;Instant help&lt;/ui-tooltip&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-topbar" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-topbar&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-topbar" aria-label="Link to ui-topbar">#</a>
+        </header>
+        <p class="description">Top row container in an application shell.</p>
+
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-topbar example 1">
+            <template class="preview-template"><ui-shell><ui-topbar>Application name</ui-topbar></ui-shell></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-shell&gt;&lt;ui-topbar&gt;Application name&lt;/ui-topbar&gt;&lt;/ui-shell&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-topbar example 2">
+            <template class="preview-template"><ui-topbar><ui-topbar-left>Brand</ui-topbar-left><ui-topbar-right>Actions</ui-topbar-right></ui-topbar></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-topbar&gt;&lt;ui-topbar-left&gt;Brand&lt;/ui-topbar-left&gt;&lt;ui-topbar-right&gt;Actions&lt;/ui-topbar-right&gt;&lt;/ui-topbar&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-topbar-left" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-topbar-left&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-topbar-left" aria-label="Link to ui-topbar-left">#</a>
+        </header>
+        <p class="description">Left section of a top bar.</p>
+
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-topbar-left example 1">
+            <template class="preview-template"><ui-topbar><ui-topbar-left>Brand</ui-topbar-left></ui-topbar></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-topbar&gt;&lt;ui-topbar-left&gt;Brand&lt;/ui-topbar-left&gt;&lt;/ui-topbar&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-topbar-left example 2">
+            <template class="preview-template"><ui-topbar><ui-topbar-left>Home</ui-topbar-left></ui-topbar></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-topbar&gt;&lt;ui-topbar-left&gt;Home&lt;/ui-topbar-left&gt;&lt;/ui-topbar&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-topbar-middle" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-topbar-middle&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-topbar-middle" aria-label="Link to ui-topbar-middle">#</a>
+        </header>
+        <p class="description">Middle section of a top bar.</p>
+
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-topbar-middle example 1">
+            <template class="preview-template"><ui-topbar><ui-topbar-middle>Workspace</ui-topbar-middle></ui-topbar></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-topbar&gt;&lt;ui-topbar-middle&gt;Workspace&lt;/ui-topbar-middle&gt;&lt;/ui-topbar&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-topbar-middle example 2">
+            <template class="preview-template"><ui-topbar><ui-topbar-middle>Search</ui-topbar-middle></ui-topbar></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-topbar&gt;&lt;ui-topbar-middle&gt;Search&lt;/ui-topbar-middle&gt;&lt;/ui-topbar&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      <article class="element-card" id="ui-topbar-right" data-category="composite">
+        <header class="element-heading">
+          <div>
+            <span class="eyebrow">Composite</span>
+            <h2><code>&lt;ui-topbar-right&gt;</code></h2>
+          </div>
+          <a class="permalink" href="#ui-topbar-right" aria-label="Link to ui-topbar-right">#</a>
+        </header>
+        <p class="description">Right section of a top bar.</p>
+
+
+
+        <h3>Examples</h3>
+        <div class="examples">
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-topbar-right example 1">
+            <template class="preview-template"><ui-topbar><ui-topbar-right>Account</ui-topbar-right></ui-topbar></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-topbar&gt;&lt;ui-topbar-right&gt;Account&lt;/ui-topbar-right&gt;&lt;/ui-topbar&gt;</code></pre>
+          </details>
+        </div>
+        <div class="example">
+          <div class="preview" aria-label="Live preview of ui-topbar-right example 2">
+            <template class="preview-template"><ui-topbar><ui-topbar-right><ui-button>Sign in</ui-button></ui-topbar-right></ui-topbar></template>
+          </div>
+          <details>
+            <summary>View example markup</summary>
+            <pre><code>&lt;ui-topbar&gt;&lt;ui-topbar-right&gt;&lt;ui-button&gt;Sign in&lt;/ui-button&gt;&lt;/ui-topbar-right&gt;&lt;/ui-topbar&gt;</code></pre>
+          </details>
+        </div>
+        </div>
+      </article>
+      </section>
+    </div>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".preview").forEach((preview, index) => {
+        const template = preview.querySelector(".preview-template");
+        const content = template.content.cloneNode(true);
+        const scripts = [...content.querySelectorAll("script")].map(script => script.textContent);
+        content.querySelectorAll("script, iframe, object, embed").forEach(node => node.remove());
+        content.querySelectorAll("*").forEach(element => {
+          for (const attribute of [...element.attributes]) {
+            if (/^on/i.test(attribute.name) || /^(href|src|xlink:href)$/i.test(attribute.name) && /^\s*javascript:/i.test(attribute.value)) {
+              element.removeAttribute(attribute.name);
+            }
+          }
+        });
+        const idPrefix = "gallery-" + index + "-";
+        const ids = new Map();
+        const elementsById = new Map();
+        content.querySelectorAll("[id]").forEach(element => {
+          ids.set(element.id, idPrefix + element.id);
+          elementsById.set(element.id, element);
+          element.id = idPrefix + element.id;
+        });
+        // Scripts may also use camelCase names: id="delete-confirm" -> deleteConfirm.
+        for (const [id, element] of [...elementsById]) {
+          const alias = id.replace(/-+([a-z0-9])/gi, (_, character) => character.toUpperCase());
+          if (!elementsById.has(alias)) elementsById.set(alias, element);
+        }
+        content.querySelectorAll("*").forEach(element => {
+          for (const attribute of ["for", "aria-labelledby", "aria-describedby", "aria-controls", "aria-owns", "aria-activedescendant", "list"]) {
+            if (!element.hasAttribute(attribute)) continue;
+            element.setAttribute(attribute, element.getAttribute(attribute).split(/\s+/).map(id => ids.get(id) ?? id).join(" "));
+          }
+          const href = element.getAttribute("href");
+          if (href?.startsWith("#") && ids.has(href.slice(1))) element.setAttribute("href", "#" + ids.get(href.slice(1)));
+        });
+        template.remove();
+        preview.append(content);
+
+        const scope = new Proxy(window, {
+          has(target, property) {
+            return elementsById.has(property) || Reflect.has(target, property);
+          },
+          get(target, property) {
+            if (elementsById.has(property)) return elementsById.get(property);
+            const value = Reflect.get(target, property, target);
+            // Native methods such as setTimeout must be called on the real window.
+            return typeof value === "function" && !value.prototype ? value.bind(target) : value;
+          }
+        });
+        // Expose this preview's elements by their original ids, e.g. `editor`.
+        const locals = Object.assign(Object.create(null), Object.fromEntries(elementsById));
+
+        for (const script of scripts) {
+          try {
+            new Function("window", "locals", "with (locals) {\n" + script + "\n}")(scope, locals);
+          } catch (error) {
+            console.error("Failed to run component example script:", error);
+            const message = document.createElement("pre");
+            message.className = "example-error";
+            message.setAttribute("role", "alert");
+            message.textContent = "Example script error: " + error.message;
+            preview.append(message);
+          }
+        }
+      });
+
+      const search = document.getElementById("element-search");
+      const cards = [...document.querySelectorAll(".element-card")];
+      const navItems = [...document.querySelectorAll("[data-nav-category]")];
+      const empty = document.getElementById("no-results");
+      search.addEventListener("input", () => {
+        const query = search.value.trim().toLowerCase();
+        let visible = 0;
+        cards.forEach(card => {
+          const show = card.textContent.toLowerCase().includes(query);
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        navItems.forEach(item => {
+          item.hidden = !item.querySelector("a").textContent.toLowerCase().includes(query)
+            && !cards.find(card => card.id === item.querySelector("a").hash.slice(1) && !card.hidden);
+        });
+        empty.style.display = visible ? "none" : "block";
+      });
+    });
+  </script>
 </body>
 </html>
