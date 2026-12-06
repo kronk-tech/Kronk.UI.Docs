@@ -1618,7 +1618,7 @@ Adds visual styling to a native table.
 **Examples**
 
 ```html
-<ui-table striped><table><tr><th>Name</th></tr><tr><td>Ada</td></tr></table></ui-table>
+<ui-table striped><table><tr><th>Name</th><th>Age</th></tr><tr><td>Ada</td><td>30</td></tr></table></ui-table>
 ```
 
 ```html
